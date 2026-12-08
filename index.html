@@ -297,7 +297,7 @@ footer a{color:#fff}footer a:hover{color:#e58ac9}
         <h2>Clock on</h2>
         <div class="field-row">
           <div><label for="pname">Your name (for the leaderboard)</label>
-          <input id="pname" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Martin W"></div>
+          <select id="pname"></select></div>
           <div><label for="pdept">Department</label>
           <select id="pdept"></select></div>
         </div>
@@ -439,6 +439,9 @@ const SUPABASE_TABLE = "elf_qc_scores";
 const OFFICIAL_SEED = "LEACH-ELFQC-2026";
 /* Departments for the clock-on dropdown and the department league. Edit freely.
    If you use the shared leaderboard, the table needs a text column called "dept". */
+/* Staff names for the "Your name" dropdown: first name + surname initial (more letters where two would clash).
+   From the 1 Dec 2026 employee list. Add new starters here, keeping the same style. */
+const STAFF = ["Alan K", "Alan Y", "Amanda H", "Andrew B", "Arkadiusz D", "Beata S", "Beau W", "Benjamin M", "Brady P", "Carolyn L", "Chris M", "Christopher A", "Christopher C", "Christopher R", "Daniel D", "Daniel R", "Darren H", "David W", "Dharmishta T", "Donna B", "Emily B", "Emma I", "Emma S", "Ewa N", "Ewa S", "Ferenc M", "Filomena M", "Gareth T", "Gareth W", "Glen K", "Hazel W", "Ian C", "Izabela K", "Jacek H", "Jack T", "James Ba", "James Bi", "James Chal", "James Char", "James J", "James W", "Jamie F", "Jason U", "Jodielee M", "John O", "Jordan M", "Jordan W", "Josh S", "Joshua T", "Kane C", "Katarzyna G", "Katarzyna P", "Katarzyna W", "Kelly H", "Kyle M", "Laia B", "Lee J", "Lucy C", "Lukasz S", "Lyndon P", "Maria C", "Mark A", "Mark C", "Mark W", "Markuss K", "Martin A", "Martin H", "Martin U", "Matthew S", "Matthew W", "Maurice F", "Melina S", "Michael W", "Nikkola K", "Patrick E", "Paul E", "Pawel R", "Phillip H", "Rachel S", "Richard H", "Russell W", "Sonya L", "Sophie U", "Stephen W", "Tomasz M", "William B", "Wioletta C"];
 const DEPTS = ["Accounts","Admin","Artwork","Despatch","Finance","Install","Mounting","Print","Production","Production Control","Projects","QC","R&D","Sales","VFF","Other"];
 
 /* ---------- helpers ---------- */
@@ -690,7 +693,7 @@ function feedback(html,bad){const f=$('fb');f.innerHTML=html;f.className='fb'+(b
 
 function startGame(mode){
   const nm=$('pname').value.trim(), dept=$('pdept').value;
-  if(mode==='official'&&!nm){$('nameErr').textContent='Pop your name in first so we know who to give the prize to.';$('pname').focus();return}
+  if(mode==='official'&&!nm){$('nameErr').textContent='Pick your name first so we know who to give the prize to.';$('pname').focus();return}
   if(mode==='official'&&!dept){$('nameErr').textContent='Pick your department too, so your score counts for the team.';$('pdept').focus();return}
   $('nameErr').textContent=''; if(nm) store.setItem('leach_elfqc_name',nm); if(dept) store.setItem('leach_elfqc_dept',dept);
   Object.assign(S,{mode,name:nm||'Practice',dept,run:buildRun(mode==='official'?OFFICIAL_SEED:'P'+Date.now()+Math.random()),
@@ -894,7 +897,8 @@ const DRIFT=`<svg class="xmas drift" viewBox="0 0 1200 40" preserveAspectRatio="
 document.querySelectorAll('.hero').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',`<div class="xmas snow" aria-hidden="true"><i></i><i></i><i></i></div>${treesSvg()}${DRIFT}${lightsSvg(i)}`));
 {let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{document.querySelectorAll('.hero').forEach((h,i)=>{const l=h.querySelector('.lights');if(l&&+l.dataset.n!==Math.max(2,Math.ceil(innerWidth/380)))l.outerHTML=lightsSvg(i)})},200)})}
 
-$('pname').value=store.getItem('leach_elfqc_name')||'';
+$('pname').innerHTML='<option value="">Choose your name…</option>'+STAFF.map(n=>`<option>${esc(n)}</option>`).join('');
+{const n=store.getItem('leach_elfqc_name'); if(n&&STAFF.includes(n)) $('pname').value=n;}
 $('pdept').innerHTML='<option value="">Choose…</option>'+DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
 {const d=store.getItem('leach_elfqc_dept'); if(d&&DEPTS.includes(d)) $('pdept').value=d;}
 $('btnOfficial').onclick=()=>startGame('official');
@@ -906,7 +910,6 @@ $('lbAll').onclick=()=>{SHOW_ALL=!SHOW_ALL;renderBoards(false)};
 for(const b of document.querySelectorAll('.seg button')) b.onclick=()=>{LB_VIEW=b.dataset.view;renderBoards(false)};
 $('eAgain').onclick=()=>startGame(S.mode);
 $('eHome').onclick=()=>{show('screen-start');renderBoards()};
-$('pname').addEventListener('keydown',e=>{if(e.key==='Enter')startGame('official')});
 document.addEventListener('keydown',e=>{
   if($('screen-game').hidden||e.target.tagName==='INPUT')return;
   const k=e.key.toLowerCase();
