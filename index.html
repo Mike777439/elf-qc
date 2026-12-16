@@ -4,16 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Elf QC — Leach</title>
+<title>Elf QC — Final results — Leach</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheeky Christmas staff game, Leach confidence — short, warm British copy.
-   IDEA: Santa's print room QC station — a conveyor belt under an inspection lamp.
-   PICTURE: the belt itself, black stage, colourful prints arriving one at a time.
-   COLOUR and TYPE: Leach black bands, white, one magenta accent; Karla throughout. Colour lives only in the prints.
-   LAYOUT: black hero band, play card + leaderboard, fault guide on blush; game = HUD, stage, two big buttons. */
+/* Elf QC final results: the competition is closed; scores are a fixed snapshot taken 15 December 2026. */
 :root {
   --leach-magenta:#B03088; --leach-magenta-dark:#8E2670; --leach-black:#000; --leach-white:#fff;
   --leach-blush:#F4E9F4; --leach-lavender:#E4C7E0; --leach-lavender-light:#F6ECF6;
@@ -57,189 +53,103 @@ header.leach .wrap{display:flex;align-items:center;justify-content:space-between
 .lights{top:0;left:0;width:100%;height:auto;z-index:3}
 .lights .bulb{animation:twinkle 2.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.5}}
-.trees{right:max(12px,calc((100% - 1040px) / 2));bottom:0;width:360px;z-index:2}
 .drift{left:0;bottom:0;width:100%;height:42px;z-index:2}
-@media (max-width:940px){.hero .trees{display:none}}
+@media (max-width:940px){.hero }
 @media (max-width:520px){.hero{padding:62px 0 76px}.drift{height:30px}}
 @media (prefers-reduced-motion:reduce){.snow i,.lights .bulb{animation:none}}
-.eyebrow{font-weight:700;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--leach-magenta)}
+
+/* hero layout + scene */
 .hero .eyebrow{color:#e58ac9}
-.hero h1{font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1;margin:.25em 0 .3em;color:#fff}
+.hero h1{font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:.25em 0 .3em;color:#fff}
 .hero h1 span{color:var(--leach-magenta)}
-.hero p{max-width:640px;font-weight:700;font-size:1.1rem;margin:0}
+.hero p{font-weight:700;font-size:1.1rem;margin:0}
+.hero{padding:96px 0 70px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem)}
+.hero p{max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-pill);padding:6px 14px;font-weight:700;font-size:.9rem;background:rgba(0,0,0,.4)}
+.chip b{color:var(--leach-amber);font-weight:800}
+.scene{position:relative;height:340px;margin-bottom:-30px}
+.tree-svg{position:absolute;right:0;bottom:0;height:100%;width:auto}
+.elf-wrap{position:absolute;left:0;bottom:6px;width:124px;animation:bob 2.8s ease-in-out infinite}
+.elf-svg{display:block;width:100%}
+.bubble{position:absolute;left:62px;bottom:150px;background:#fff;color:var(--leach-magenta);font-weight:800;font-size:.95rem;line-height:1.2;padding:9px 14px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.bubble::after{content:"";position:absolute;left:22px;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.tb{animation:twinkle 2.2s ease-in-out infinite}
+.tstar{transform-box:fill-box;transform-origin:center;animation:starpulse 2.4s ease-in-out infinite}
+@keyframes starpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.85}}
 
-/* buttons, inputs */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.7rem 1.6rem;border-radius:var(--radius-pill);font:700 1rem 'Karla',sans-serif;cursor:pointer;border:2px solid var(--leach-magenta);transition:background .15s,color .15s}
-.btn-primary{background:var(--leach-magenta);color:#fff}.btn-primary:hover{background:var(--leach-magenta-dark);border-color:var(--leach-magenta-dark)}
-.btn-secondary{background:#fff;color:var(--leach-magenta)}.btn-secondary:hover{background:var(--leach-blush)}
-.btn-small{min-height:38px;padding:.4rem 1rem;font-size:.9rem}
-label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
-input[type=text]{width:100%;font:400 16px 'Karla',sans-serif;padding:.7rem .9rem;border:1px solid var(--leach-lavender);border-radius:var(--radius-card);background:#fff;color:var(--leach-text)}
-input[type=text]:focus{outline:none;border:2px solid var(--leach-magenta);padding:calc(.7rem - 1px) calc(.9rem - 1px)}
-.err{color:var(--leach-magenta);font-weight:700;font-size:.9rem;min-height:1.4em;margin:6px 0 0}
+/* sections */
+.sec{padding:56px 0}.sec.blush{background:var(--leach-blush)}
+.eyebrow{font-weight:700;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--leach-magenta)}
+h2{color:var(--leach-magenta);font-weight:700;font-size:1.75rem;line-height:1.2;margin:.2em 0 .4em}
+.lead{max-width:680px;margin:0}
 
-/* sections & cards */
-.sec{padding:44px 0}.sec.blush{background:var(--leach-blush)}
-h2{color:var(--leach-magenta);font-weight:700;font-size:1.75rem;line-height:1.2;margin:0 0 .5em}
-h3{font-weight:700;font-size:1.2rem;margin:0 0 .5em}
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end;margin-top:28px}
+.place{background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:46px 18px 24px;text-align:center;position:relative;border-top:4px solid var(--leach-magenta)}
+.place.p1{order:2;background:#000;color:#fff;padding-top:58px;padding-bottom:36px}
+.place.p2{order:1}.place.p3{order:3}
+.badge{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--leach-magenta);display:grid;place-items:center;box-shadow:inset 0 0 0 4px var(--leach-magenta),inset 0 0 0 6px #fff}
+.p1 .badge{width:78px;height:78px}
+.badge b{color:#fff;font-weight:800;font-size:1.05rem;text-transform:uppercase}
+.p1 .badge b{font-size:1.25rem}
+.pname{font-weight:800;font-size:1.45rem;line-height:1.15}
+.p1 .pname{font-size:1.9rem}
+.pdept{font-size:.85rem;color:var(--leach-text-muted);margin-top:2px}
+.p1 .pdept{color:#ddd}
+.pscore{font-weight:800;font-size:1.6rem;color:var(--leach-magenta);margin-top:10px;font-variant-numeric:tabular-nums;line-height:1}
+.p1 .pscore{color:var(--leach-amber);font-size:2.1rem}
+.pscore small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--leach-text-muted);margin-top:4px}
+.p1 .pscore small{color:#ccc}
+.champ{margin-top:34px;background:var(--leach-magenta);color:#fff;padding:24px 28px;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;justify-content:space-between}
+.champ .eyebrow{color:#fff;opacity:.85}
+.champ .cname{font-weight:800;font-size:1.8rem;line-height:1.1}
+.champ .cstat{font-weight:700}
+.champ .cstat b{font-size:1.6rem;font-weight:800}
+
+/* leaderboards */
+.boards{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;margin-top:24px}
 .card{background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:26px;border:1px solid var(--leach-lavender-light)}
-.start-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
-ul.sq{list-style:none;padding:0;margin:14px 0 0}
-ul.sq li{position:relative;padding-left:20px;margin:7px 0}
-ul.sq li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--leach-magenta)}
-.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-.keys{font-size:.85rem;color:var(--leach-text-muted)}
-kbd{font:700 .8rem 'Karla',sans-serif;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#fff;color:#1a1a1a}
-hr.rule{border:0;border-top:1px solid var(--leach-magenta);margin:22px 0}
-
-/* leaderboard */
+.card h3{color:var(--leach-magenta);font-weight:700;font-size:1.3rem;margin:0}
 .lb-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.lb{list-style:none;margin:10px 0 0;padding:0;max-height:440px;overflow:auto;border-top:1px solid var(--leach-lavender)}
-.lb li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;padding:8px 6px;border-bottom:1px solid var(--leach-lavender-light);align-items:center}
+.count{font-size:.85rem;color:var(--leach-text-muted)}
+.lb{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--leach-lavender)}
+.lb li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;padding:9px 6px;border-bottom:1px solid var(--leach-lavender-light);align-items:center}
 .lb li:nth-child(even){background:var(--leach-lavender-light)}
 .lb .pos{font-weight:800;color:var(--leach-magenta)}
-.lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lb .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lb .nm small{display:block;font-weight:400;font-size:.78rem;color:var(--leach-text-muted)}
 .lb .sc{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lb li.me{background:var(--leach-magenta);color:#fff}.lb li.me .pos{color:#fff}
-.lb li.emptyrow{display:block;color:var(--leach-text-muted)}
-.lb-note{font-size:.8rem;color:var(--leach-text-muted);margin:8px 0 0}
-
-/* fault guide */
-.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:18px;margin-top:18px}
-.guide figure{margin:0;background:#000;border-radius:var(--radius-card);padding:14px 12px 10px;text-align:center}
-.guide figure svg{width:100%;height:auto;max-height:190px;display:block}
-.guide figcaption{color:#fff;font-weight:700;font-size:.9rem;margin-top:8px;line-height:1.3}
-.guide figcaption small{display:block;font-weight:400;opacity:.75;font-size:.8rem}
-.guide figure.ok figcaption{color:#fff}.guide figure.ok{outline:3px solid var(--leach-magenta);outline-offset:-3px}
-
-/* ---- game ---- */
-#screen-game{padding:18px 0 30px}
-.hud{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px 22px;align-items:end;margin-bottom:10px}
-.hud .lbl{font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--leach-text-muted);display:block}
-.hud .val{font-weight:800;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.hud .score .val{color:var(--leach-magenta);font-size:2rem}
-.lives-wrap{position:relative;justify-self:end}
-.lives-wrap .lbl.warn{color:var(--leach-magenta)}
-.lives{display:inline-flex;gap:5px;align-items:center;background:#000;border-radius:var(--radius-pill);padding:6px 12px;margin-top:3px}
-.lives .life{display:block;width:30px;height:30px;overflow:visible}
-.lives .life path{stroke-linejoin:round}
-.lives .life.on path{fill:var(--leach-amber);stroke:#fff6dc;stroke-width:1.1}
-.lives .life.off path{fill:none;stroke:#5a5a5a;stroke-width:1.6}
-.lives .life.on{filter:drop-shadow(0 0 4px rgba(249,218,148,.75));animation:lifeTwinkle 2.4s ease-in-out infinite}
-.lives .life.on:nth-child(2){animation-delay:-.5s}.lives .life.on:nth-child(3){animation-delay:-1.1s}
-.lives .life.on:nth-child(4){animation-delay:-1.6s}.lives .life.on:nth-child(5){animation-delay:-2s}
-@keyframes lifeTwinkle{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 3px rgba(249,218,148,.55))}50%{transform:scale(1.14) rotate(9deg);filter:drop-shadow(0 0 9px rgba(249,218,148,1))}}
-.lives .life.gain{animation:lifeGain .8s cubic-bezier(.3,1.6,.5,1)}
-@keyframes lifeGain{from{transform:scale(0) rotate(-200deg)}to{transform:scale(1) rotate(0)}}
-.lives .life.lost-now{animation:lifeLost .75s ease-out}
-.lives .life.lost-now path{animation:lifeLostFill .75s ease-out}
-@keyframes lifeLost{0%{transform:scale(1.8);filter:drop-shadow(0 0 12px #fff)}45%{transform:scale(.55) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes lifeLostFill{0%{fill:#F9DA94;stroke:#fff}100%{fill:rgba(249,218,148,0);stroke:#5a5a5a}}
-.lives.last{background:var(--leach-magenta);animation:lastPulse 1.1s ease-in-out infinite}
-.lives.last .life.off path{stroke:rgba(255,255,255,.5)}
-@keyframes lastPulse{0%{box-shadow:0 0 0 0 rgba(176,48,136,.65)}100%{box-shadow:0 0 0 12px rgba(176,48,136,0)}}
-.lives.hit{animation:livesHit .5s ease-in-out}
-@keyframes livesHit{0%,100%{transform:none}15%{transform:translateX(-7px);background:var(--leach-magenta)}35%{transform:translateX(6px)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}}
-.lifefx{position:absolute;right:6px;top:100%;z-index:6;pointer-events:none;white-space:nowrap;font-weight:800;font-size:.95rem;color:#fff;background:var(--leach-magenta);padding:2px 11px;border-radius:var(--radius-pill);box-shadow:0 3px 10px rgba(0,0,0,.35);animation:lifeFx 1.4s ease-out forwards}
-@keyframes lifeFx{0%{opacity:0;transform:translateY(-6px) scale(.8)}15%{opacity:1;transform:translateY(4px) scale(1.08)}70%{opacity:1;transform:translateY(12px) scale(1)}100%{opacity:0;transform:translateY(22px)}}
-.stage{position:relative;height:clamp(400px,calc(100vh - 370px),560px);background:#000;border-radius:var(--radius-card);overflow:hidden;isolation:isolate}
-.stage::before{content:"";position:absolute;left:50%;top:34px;width:min(92%,560px);height:calc(100% - 70px);transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03));clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);pointer-events:none}
-.tbar{position:absolute;left:0;right:0;top:0;height:7px;background:#222;z-index:5}
-.tfill{height:100%;width:100%;background:var(--leach-magenta);transform-origin:left;}
-.lamp{position:absolute;left:50%;top:0;width:120px;transform:translateX(-50%);z-index:2}
-.elf{position:absolute;left:12px;top:18px;width:84px;z-index:3}
-.sack{position:absolute;right:6px;bottom:44px;width:92px;z-index:3}
-.belt{position:absolute;left:0;right:0;bottom:0;height:54px;z-index:2}
-.belt .top{height:16px;background:repeating-linear-gradient(90deg,#3d3d3d 0 16px,#2b2b2b 16px 32px);border-top:2px solid #555}
-.belt.run .top{animation:belt .35s linear infinite}
-@keyframes belt{to{background-position:32px 0}}
-.belt .face{height:38px;background:radial-gradient(circle at 20px 19px,#4a4a4a 0 9px,#202020 10px 12px,transparent 13px) 0 0/40px 38px repeat-x,#141414}
-.item{position:absolute;left:50%;bottom:48px;width:min(50vw,272px);transform:translateX(-50%);z-index:4}
-.item svg{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.7))}
-.item.glow svg{filter:drop-shadow(0 0 16px rgba(255,255,255,.28)) drop-shadow(0 12px 14px rgba(0,0,0,.7))}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);z-index:10;padding:16px}
-.overlay .card{max-width:420px;width:100%;max-height:100%;overflow:auto}
-.overlay h2{font-size:1.6rem;margin:.15em 0 .3em}
-.overlay p{margin:.3em 0}
-.fb{min-height:3.1em;margin:10px 0 8px;font-weight:700;font-size:1.05rem;line-height:1.35;display:flex;align-items:center;gap:10px}
-.fb .pts{flex:none;background:var(--leach-magenta);color:#fff;border-radius:var(--radius-pill);padding:2px 10px;font-size:.9rem}
-.fb.bad{color:var(--leach-magenta)}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ctrl{min-height:64px;border-radius:var(--radius-pill);font:800 1.25rem 'Karla',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6em;border:2px solid #000;touch-action:manipulation;user-select:none}
-.ctrl small{font-weight:500;font-size:.8rem;opacity:.75}
-.ctrl.reject{background:#000;color:#fff}
-.ctrl.pass{background:var(--leach-magenta);border-color:var(--leach-magenta);color:#fff}
-.ctrl:active{transform:translateY(1px)}
-.ctrl:disabled{opacity:.45;cursor:default}
-.combo{display:inline-block;background:#000;color:#fff;border-radius:var(--radius-pill);padding:0 10px;font-size:1.1rem}
-
-/* bonus */
-#screen-bonus{padding:26px 0 40px}
-.bonus-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.bonus-top svg{width:120px;flex:none}
-.jokes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.joke{text-align:left;background:#fff;border:2px solid var(--leach-lavender);border-radius:var(--radius-card);padding:22px;cursor:pointer;font:400 1.05rem/1.45 'Karla',sans-serif;color:var(--leach-text);box-shadow:var(--shadow-card);min-height:150px;display:flex;flex-direction:column;gap:10px}
-.joke:hover:not(:disabled){border-color:var(--leach-magenta)}
-.joke q{quotes:none;font-weight:700;font-size:1.15rem}
-.joke .ans{color:var(--leach-text)}
-.joke .verdict{margin-top:auto;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
-.joke.real{border-color:var(--leach-magenta);background:var(--leach-blush)}
-.joke.real .verdict{color:var(--leach-magenta)}
-.joke.ai{opacity:.8}
-.joke.picked{box-shadow:0 0 0 4px #000}
-.joke:disabled{cursor:default}
-.btimer{height:7px;background:var(--leach-lavender-light);border-radius:4px;overflow:hidden;margin-top:14px}
-.btimer div{height:100%;background:var(--leach-magenta);transform-origin:left}
-
-/* end */
-.end-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.badge{width:170px;height:170px;border-radius:50%;background:var(--leach-magenta);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 5px var(--leach-magenta),inset 0 0 0 7px #fff;margin:6px 0 16px}
-.badge b{font-size:2.3rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-.badge span{font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.stat{background:var(--leach-lavender-light);border-radius:var(--radius-card);padding:10px 12px}
-.stat b{display:block;font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums}
-.stat span{font-size:.85rem;color:var(--leach-text-muted)}
-.notched{background:var(--leach-magenta);color:#fff;padding:16px 20px 18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);font-weight:700;margin:6px 0 14px}
-
-/* department + league + review */
-.field-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
-select{width:100%;font:400 16px 'Karla',sans-serif;padding:.7rem .9rem;border:1px solid var(--leach-lavender);border-radius:var(--radius-card);background:#fff;color:var(--leach-text);min-height:48px}
-select:focus{outline:none;border:2px solid var(--leach-magenta);padding:calc(.7rem - 1px) calc(.9rem - 1px)}
-.seg{display:inline-flex;border:2px solid var(--leach-magenta);border-radius:var(--radius-pill);overflow:hidden;margin:2px 0 4px}
-.seg button{border:0;background:#fff;color:var(--leach-magenta);font:700 .85rem 'Karla',sans-serif;padding:.35rem 1rem;cursor:pointer;min-height:34px}
-.seg button[aria-pressed=true]{background:var(--leach-magenta);color:#fff}
-.lb .nm small{display:block;font-weight:400;font-size:.78rem;color:var(--leach-text-muted);overflow:hidden;text-overflow:ellipsis}
-.lb li.me .nm small{color:#fff;opacity:.85}
-.review-none{font-weight:700;font-size:1.1rem;margin:12px 0 0}
+.lb li.top{background:var(--leach-magenta);color:#fff}
+.lb li.top .pos{color:#fff}.lb li.top .nm small{color:#fff;opacity:.85}
+.lb li.top + li.top{border-top:1px solid rgba(255,255,255,.25)}
+.note{font-size:.8rem;color:var(--leach-text-muted);margin:10px 0 0}
+.signoff{text-align:center;padding:48px 0 56px}
+.signoff p{max-width:620px;margin:0 auto;font-weight:700;font-size:1.1rem}
 
 footer{background:#000;color:#fff;font-size:.82rem;padding:22px 0;border-top:2px solid var(--leach-magenta)}
 footer a{color:#fff}footer a:hover{color:#e58ac9}
 
-@media (max-width:760px){
-  .start-grid,.end-grid{grid-template-columns:minmax(0,1fr)}
-  .jokes{grid-template-columns:minmax(0,1fr)}
-  .hud{grid-template-columns:auto auto minmax(0,1fr)}
-  .hud .lives-wrap{grid-column:1/-1;order:-1}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .scene{height:270px;max-width:420px;width:100%;margin:10px auto -24px}
+  .boards{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:520px){
+@media (max-width:620px){
+  .podium{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:44px}
+  .place.p1{order:1}.place.p2{order:2}.place.p3{order:3}
   .brand-lockup .splash{height:60px}.brand-lockup .logo{width:112px}
   .hdr-tag{display:none}
-  .field-row{grid-template-columns:minmax(0,1fr)}
-  body.playing header.leach{display:none}
-  #screen-game{padding-top:10px}
-  .hud{grid-template-columns:auto auto auto minmax(0,1fr);gap:4px 14px}
-  .hud .lives-wrap{order:-1;grid-column:1/-1;justify-self:stretch;display:flex;align-items:center;justify-content:space-between}
-  .hud .lbl{font-size:.62rem;letter-spacing:.1em}
-  .lives{gap:4px;padding:4px 10px;margin-top:0}.lives .life{width:24px;height:24px}
-  .stage{height:clamp(340px,calc(100vh - 276px),480px)}
-  .elf{width:60px;left:6px}
-  .sack{width:66px}
-  .item{width:min(58vw,236px)}
-  .ctrl{font-size:1.1rem;min-height:60px}.ctrl small{display:none}
-  .hud .val{font-size:1.25rem}.hud .score .val{font-size:1.6rem}
+  .hero{padding:62px 0 56px}
+  .scene{height:230px}
+  .elf-wrap{width:96px}.bubble{left:44px;bottom:118px;font-size:.85rem}
+  .card{padding:18px}
+  .champ .cname{font-size:1.5rem}
 }
-@media (prefers-reduced-motion:reduce){.belt.run .top{animation:none}.lives .life.on,.lives .life.gain,.lives .life.lost-now,.lives .life.lost-now path,.lives.last,.lives.hit{animation:none}}
+@media (prefers-reduced-motion:reduce){.elf-wrap,.tb,.tstar{animation:none}}
 </style>
 </head>
 <body>
@@ -270,78 +180,22 @@ footer a{color:#fff}footer a:hover{color:#e58ac9}
   </g>
 </svg></span><span class="tagline">The World is Our Canvas</span></div>
     </div>
-    <span class="hdr-tag">12 Days of Christmas <b>Elf QC</b></span>
+    <span class="hdr-tag">12 Days of Christmas <b>Final results</b></span>
   </div>
 </header>
 
-<!-- ============ START ============ -->
-<div id="screen-start">
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">12 Days of Christmas · Staff challenge</div>
-      <h1>Elf <span>QC</span></h1>
-      <p>Santa's print room is flat out and the elves need a quality checker. Pass the good prints, bin the bad ones, and don't let a single misprint reach the sleigh.</p>
-    </div>
-  </section>
-  <section class="sec blush">
-    <div class="wrap">
-      <div class="eyebrow">Training manual</div>
-      <h2>What to look for</h2>
-      <p style="max-width:680px;margin:0">Some howlers are obvious. Some aren't. Here are a few of the faults that come down the belt. Everything else is fair game too: wrong messages, spelling mistakes, creases, colour casts and more.</p>
-      <div class="guide" id="guide"></div>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap start-grid">
-      <div class="card">
-        <h2>Clock on</h2>
-        <div class="field-row">
-          <div><label for="pname">Your name (for the leaderboard)</label>
-          <select id="pname"></select></div>
-          <div><label for="pdept">Department</label>
-          <select id="pdept"></select></div>
-        </div>
-        <p class="err" id="nameErr"></p>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="btnOfficial">Play for the prize</button>
-          <button class="btn btn-secondary" id="btnPractice">Practice run</button>
-        </div>
-        <hr class="rule">
-        <h3>How it works</h3>
-        <ul class="sq">
-          <li>Four shifts of ten prints. The belt gets faster every shift.</li>
-          <li><b>Reject</b> anything faulty, <b>pass</b> anything perfect. Quick decisions score more, and a run of right calls builds a combo up to ×4.</li>
-          <li>Five lives. A missed fault or a perfect print in the bin costs one.</li>
-          <li>Between shifts it's a <b>cracker break</b>: one joke's a genuine cracker groaner, the other was written by AI. Spot the real one. Get all three right for an extra life.</li>
-          <li>Everyone gets the same prints in the same order, so it's skill, not luck. Practice runs are shuffled and don't count.</li>
-          <li><b>Department league:</b> your best score counts towards your department's average. Rally the team.</li>
-        </ul>
-        <p class="keys">Keyboard: <kbd>←</kbd> or <kbd>X</kbd> to reject, <kbd>→</kbd> or <kbd>P</kbd> to pass. On a phone just tap the buttons.</p>
-      </div>
-      <div class="card">
-        <div class="lb-head"><h2>Leaderboard</h2><span class="keys" id="lbCount"></span></div>
-        <div class="seg" role="group" aria-label="Leaderboard view"><button data-view="players" aria-pressed="true">Players</button><button data-view="depts" aria-pressed="false">Departments</button></div>
-        <ol class="lb" id="lbStart"><li class="emptyrow">Loading…</li></ol>
-        <div class="btn-row"><button class="btn btn-secondary btn-small" id="lbRefresh">Refresh</button><button class="btn btn-secondary btn-small" id="lbAll">Show everyone</button></div>
-        <p class="lb-note" id="lbNote"></p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ============ GAME ============ -->
-<div id="screen-game" hidden>
+<section class="hero">
   <div class="wrap">
-    <div class="hud">
-      <div class="score"><span class="lbl">Score</span><span class="val" id="hScore">0</span></div>
-      <div><span class="lbl">Combo</span><span class="val"><span class="combo" id="hCombo">×1</span></span></div>
-      <div><span class="lbl" id="hShiftL">Shift 1 of 4</span><span class="val" id="hItem">Print 1/10</span></div>
-      <div class="lives-wrap"><span class="lbl" id="hLivesL">Lives</span><span class="lives" id="hLives" role="img"></span></div>
-    </div>
-    <div class="stage" id="stage">
-      <div class="tbar"><div class="tfill" id="tfill"></div></div>
-      <svg class="lamp" viewBox="0 0 120 44" aria-hidden="true"><path d="M60 0V12" stroke="#777" stroke-width="2"/><path d="M34 34 Q36 12 60 12 Q84 12 86 34Z" fill="#e9e9e9"/><path d="M34 34H86" stroke="#bbb" stroke-width="3"/><ellipse cx="60" cy="35" rx="14" ry="4" fill="#fff8e0"/></svg>
-      <svg class="elf" id="elf" viewBox="0 0 100 124" aria-hidden="true">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">12 Days of Christmas · Elf QC · Competition closed</div>
+        <h1>Thank you, <span>elves!</span></h1>
+        <p>The belt has stopped and the sleigh is loaded. Thank you to every elf who clocked on, squinted at a misprint and argued over a cracker joke. Here's how it all finished.</p>
+        <div class="chips"><span class="chip"><b>15</b> elves played</span><span class="chip"><b>61</b> official games</span><span class="chip"><b>12</b> departments</span></div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg class="tree-svg" viewBox="0 0 240 330" aria-hidden="true"><defs><filter id="tglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="tball" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".2" stop-color="#B03088"/><stop offset="1" stop-color="#6e1d55"/></radialGradient><radialGradient id="tgold" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#F9DA94"/><stop offset="1" stop-color="#b68a35"/></radialGradient></defs><rect x="22" y="282" width="40" height="34" rx="2" fill="#fff"/><rect x="38" y="282" width="8" height="34" fill="#B03088"/><rect x="22" y="293" width="40" height="7" fill="#B03088"/><path d="M42 282c-10-12-18-4-8 0M42 282c10-12 18-4 8 0" stroke="#B03088" stroke-width="3" fill="none"/><rect x="184" y="290" width="34" height="26" rx="2" fill="#B03088"/><rect x="198" y="290" width="6" height="26" fill="#F9DA94"/><path d="M201 290c-8-10-14-3-6 0M201 290c8-10 14-3 6 0" stroke="#F9DA94" stroke-width="2.5" fill="none"/><rect x="111" y="262" width="18" height="22" fill="#3b2a1d"/><path d="M86 280H154L146 318H94Z" fill="#B03088"/><rect x="82" y="276" width="76" height="10" rx="3" fill="#fff"/><path d="M120 150L12 270Q30.0 279 48.0 270 Q66.0 279 84.0 270 Q102.0 279 120.0 270 Q138.0 279 156.0 270 Q174.0 279 192.0 270 Q210.0 279 228.0 270Z" fill="#1d4a34"/><path d="M120 150L71.4 204.0L168.6 204.0Z" fill="#245a40" opacity=".7"/><path d="M15 269Q30.0 274 48.0 270 Q66.0 274 84.0 270 Q102.0 274 120.0 270 Q138.0 274 156.0 270 Q174.0 274 192.0 270 Q210.0 274 228.0 270" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><path d="M120 108L32 222Q46.7 231 61.3 222 Q76.0 231 90.7 222 Q105.3 231 120.0 222 Q134.7 231 149.3 222 Q164.0 231 178.7 222 Q193.3 231 208.0 222Z" fill="#1d4a34"/><path d="M120 108L80.4 159.3L159.6 159.3Z" fill="#245a40" opacity=".7"/><path d="M35 221Q46.7 226 61.3 222 Q76.0 226 90.7 222 Q105.3 226 120.0 222 Q134.7 226 149.3 222 Q164.0 226 178.7 222 Q193.3 226 208.0 222" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><path d="M120 70L54 172Q65.0 181 76.0 172 Q87.0 181 98.0 172 Q109.0 181 120.0 172 Q131.0 181 142.0 172 Q153.0 181 164.0 172 Q175.0 181 186.0 172Z" fill="#1d4a34"/><path d="M120 70L90.3 115.9L149.7 115.9Z" fill="#245a40" opacity=".7"/><path d="M57 171Q65.0 176 76.0 172 Q87.0 176 98.0 172 Q109.0 176 120.0 172 Q131.0 176 142.0 172 Q153.0 176 164.0 172 Q175.0 176 186.0 172" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><path d="M120 38L76 118Q83.3 127 90.7 118 Q98.0 127 105.3 118 Q112.7 127 120.0 118 Q127.3 127 134.7 118 Q142.0 127 149.3 118 Q156.7 127 164.0 118Z" fill="#1d4a34"/><path d="M120 38L100.2 74.0L139.8 74.0Z" fill="#245a40" opacity=".7"/><path d="M79 117Q83.3 122 90.7 118 Q98.0 122 105.3 118 Q112.7 122 120.0 118 Q122.3 122 134.7 118 Q142.0 122 149.3 118 Q156.7 122 164.0 118" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><path d="M84 92Q120.0 112.0 156 104" stroke="#F9DA94" stroke-width="1.4" fill="none" opacity=".55"/><circle class="tb" style="animation-delay:-0.00s" cx="93.0" cy="96.6" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.37s" cx="102.0" cy="100.2" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.74s" cx="111.0" cy="103.1" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.11s" cx="120.0" cy="105.0" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.48s" cx="129.0" cy="106.1" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.85s" cx="138.0" cy="106.2" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.02s" cx="147.0" cy="105.6" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><path d="M68 140Q119.0 165.0 170 154" stroke="#F9DA94" stroke-width="1.4" fill="none" opacity=".55"/><circle class="tb" style="animation-delay:-0.39s" cx="80.8" cy="145.7" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.76s" cx="93.5" cy="150.2" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.13s" cx="106.2" cy="153.7" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.50s" cx="119.0" cy="156.0" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.87s" cx="131.8" cy="157.2" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.04s" cx="144.5" cy="157.2" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.41s" cx="157.2" cy="156.2" r="3.2" fill="#B03088" filter="url(#tglow)"/><path d="M50 188Q119.0 218.0 188 204" stroke="#F9DA94" stroke-width="1.4" fill="none" opacity=".55"/><circle class="tb" style="animation-delay:-0.78s" cx="67.2" cy="194.8" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.15s" cx="84.5" cy="200.2" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.52s" cx="101.8" cy="204.3" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.89s" cx="119.0" cy="207.0" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.06s" cx="136.2" cy="208.3" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.43s" cx="153.5" cy="208.2" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.80s" cx="170.8" cy="206.8" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><path d="M32 238Q119.0 269.0 206 252" stroke="#F9DA94" stroke-width="1.4" fill="none" opacity=".55"/><circle class="tb" style="animation-delay:-1.17s" cx="53.8" cy="245.0" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.54s" cx="75.5" cy="250.5" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.91s" cx="97.2" cy="254.5" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.08s" cx="119.0" cy="257.0" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.45s" cx="140.8" cy="258.0" r="3.2" fill="#B03088" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-0.82s" cx="162.5" cy="257.5" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><circle class="tb" style="animation-delay:-1.19s" cx="184.2" cy="255.5" r="3.2" fill="#F9DA94" filter="url(#tglow)"/><path d="M96 108V113" stroke="#ccc" stroke-width="1.2"/><circle cx="96" cy="120" r="7" fill="url(#tball)"/><path d="M146 121V126" stroke="#ccc" stroke-width="1.2"/><circle cx="146" cy="132" r="6" fill="url(#tgold)"/><path d="M80 163V168" stroke="#ccc" stroke-width="1.2"/><circle cx="80" cy="176" r="8" fill="url(#tgold)"/><path d="M124 156V161" stroke="#ccc" stroke-width="1.2"/><circle cx="124" cy="168" r="7" fill="url(#tball)"/><path d="M166 178V183" stroke="#ccc" stroke-width="1.2"/><circle cx="166" cy="190" r="7" fill="url(#tball)"/><path d="M60 213V218" stroke="#ccc" stroke-width="1.2"/><circle cx="60" cy="226" r="8" fill="url(#tball)"/><path d="M108 210V215" stroke="#ccc" stroke-width="1.2"/><circle cx="108" cy="222" r="7" fill="url(#tgold)"/><path d="M152 223V228" stroke="#ccc" stroke-width="1.2"/><circle cx="152" cy="236" r="8" fill="url(#tgold)"/><path d="M190 240V245" stroke="#ccc" stroke-width="1.2"/><circle cx="190" cy="252" r="7" fill="url(#tball)"/><path d="M120 69V74" stroke="#ccc" stroke-width="1.2"/><circle cx="120" cy="80" r="6" fill="url(#tball)"/><g class="tstar"><polygon points="120.0,8.0 125.3,22.7 140.9,23.2 128.6,32.8 132.9,47.8 120.0,39.0 107.1,47.8 111.4,32.8 99.1,23.2 114.7,22.7" fill="#F9DA94" filter="url(#tglow)"/></g></svg>
+        <div class="elf-wrap"><span class="bubble">Thanks for playing!</span><svg class="elf-svg" viewBox="0 0 100 124" aria-hidden="true">
         <path d="M22 48 Q38 4 80 10 Q70 24 76 48Z" fill="#B03088"/>
         <circle cx="81" cy="10" r="8" fill="#fff"/>
         <path d="M20 62 L3 50 L17 76Z M80 62 L97 50 L83 76Z" fill="#f2c6a0"/>
@@ -349,534 +203,59 @@ footer a{color:#fff}footer a:hover{color:#e58ac9}
         <rect x="17" y="41" width="66" height="12" rx="6" fill="#fff"/>
         <circle cx="34" cy="76" r="5" fill="#ef9a9a" opacity=".55"/><circle cx="66" cy="76" r="5" fill="#ef9a9a" opacity=".55"/>
         <circle cx="40" cy="64" r="3.4" fill="#111"/><circle cx="60" cy="64" r="3.4" fill="#111"/>
-        <path id="elfBrow" d="M34 56 L45 57 M55 57 L66 56" stroke="#5a3a20" stroke-width="2.4" stroke-linecap="round"/>
-        <path id="elfMouth" d="M41 80 Q50 87 59 80" stroke="#7a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M34 56 L45 57 M55 57 L66 56" stroke="#5a3a20" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M41 80 Q50 87 59 80" stroke="#7a3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
         <path d="M28 96 Q50 88 72 96 V124 H28Z" fill="#B03088"/>
         <rect x="54" y="92" width="28" height="32" rx="2" fill="#fff" stroke="#999"/><rect x="62" y="89" width="12" height="6" rx="1" fill="#777"/>
         <path d="M59 102H77M59 108H77M59 114H72" stroke="#bbb" stroke-width="2"/>
-      </svg>
-      <svg class="sack" viewBox="0 0 100 112" aria-hidden="true">
-        <path d="M30 22 Q20 50 12 80 Q8 108 50 110 Q92 108 88 80 Q80 50 70 22Z" fill="#e8e1d4"/>
-        <path d="M30 22 Q50 30 70 22 L74 10 Q50 18 26 10Z" fill="#d8cfbf"/>
-        <rect x="26" y="18" width="48" height="8" rx="4" fill="#B03088"/>
-        <path d="M36 60 Q50 70 64 60" stroke="#cbbfa9" stroke-width="2" fill="none"/>
-        <text x="50" y="88" text-anchor="middle" font-family="Karla,sans-serif" font-weight="800" font-size="12" letter-spacing="1" fill="#333">SLEIGH</text>
-      </svg>
-      <div class="belt" id="belt"><div class="top"></div><div class="face"></div></div>
-      <div id="itemHost"></div>
-      <div class="overlay" id="overlay" hidden><div class="card" id="overlayCard"></div></div>
-    </div>
-    <div class="fb" id="fb" aria-live="polite"></div>
-    <div class="controls">
-      <button class="ctrl reject" id="btnReject" disabled>✕ Reject <small>←</small></button>
-      <button class="ctrl pass" id="btnPass" disabled>Pass ✓ <small>→</small></button>
+      </svg></div>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ============ BONUS ============ -->
-<div id="screen-bonus" hidden>
+<section class="sec blush">
   <div class="wrap">
-    <div class="bonus-top">
-      <svg viewBox="0 0 160 60" aria-hidden="true"><path d="M2 12 L14 18 L2 24 L14 30 L2 36 L14 42 L2 48 L34 44 V16Z" fill="#000"/><path d="M158 12 L146 18 L158 24 L146 30 L158 36 L146 42 L158 48 L126 44 V16Z" fill="#000"/><rect x="34" y="10" width="92" height="40" rx="6" fill="#B03088"/><path d="M60 10V50M100 10V50" stroke="#fff" stroke-width="3"/><path d="M70 20l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff"/></svg>
-      <div><div class="eyebrow" id="bEyebrow">Cracker break 1 of 3</div><h2 style="margin:0">Real or AI?</h2></div>
+    <div class="eyebrow">The winners</div>
+    <h2>Top elves</h2>
+    <p class="lead">The sharpest eyes in Santa's print room. Only each elf's best official score counted.</p>
+    <div class="podium"><div class="place p1"><span class="badge"><b>1st</b></span><div class="pname">Markuss K</div><div class="pdept">R&amp;D</div><div class="pscore">20,257<small>points</small></div></div><div class="place p2"><span class="badge"><b>2nd</b></span><div class="pname">James J</div><div class="pdept">R&amp;D</div><div class="pscore">14,464<small>points</small></div></div><div class="place p3"><span class="badge"><b>3rd</b></span><div class="pname">Dan D</div><div class="pdept">Sales</div><div class="pscore">13,436<small>points</small></div></div></div>
+    <div class="champ">
+      <div><div class="eyebrow">Champion department</div><div class="cname">R&amp;D</div></div>
+      <div class="cstat"><b>17,360</b> average best score · 2 players</div>
     </div>
-    <p style="font-weight:700;font-size:1.1rem;margin:14px 0 0">One of these came out of a real Christmas cracker. The other was written by AI. Which one's the real groaner?</p>
-    <div class="btimer"><div id="btfill"></div></div>
-    <p class="keys" id="bCount" style="margin:8px 0 0"></p>
-    <div class="jokes" id="jokes"></div>
-    <div class="fb" id="bfb" aria-live="polite"></div>
-    <button class="btn btn-primary" id="bNext" hidden>Next joke →</button>
   </div>
-</div>
+</section>
 
-<!-- ============ END ============ -->
-<div id="screen-end" hidden>
-  <section class="hero"><div class="wrap"><div class="eyebrow" id="eEyebrow">Shift over</div><h1 id="eTitle">Head <span>Elf</span></h1><p id="eLine"></p></div></section>
-  <section class="sec">
-    <div class="wrap end-grid">
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">Final standings</div>
+    <h2>The full leaderboard</h2>
+    <div class="boards">
       <div class="card">
-        <div class="badge"><span>Score</span><b id="eScore">0</b></div>
-        <div class="notched" id="eSubmit"></div>
-        <div class="stats" id="eStats"></div>
-        <div class="btn-row"><button class="btn btn-primary" id="eAgain">Play again</button><button class="btn btn-secondary" id="eHome">Back to start</button></div>
+        <div class="lb-head"><h3>Players</h3><span class="count">15 players</span></div>
+        <ol class="lb"><li class="top"><span class="pos">1</span><span class="nm">Markuss K<small>R&amp;D</small></span><span class="sc">20,257</span></li><li class="top"><span class="pos">2</span><span class="nm">James J<small>R&amp;D</small></span><span class="sc">14,464</span></li><li class="top"><span class="pos">3</span><span class="nm">Dan D<small>Sales</small></span><span class="sc">13,436</span></li><li class=""><span class="pos">4</span><span class="nm">Joshua T<small>VFF</small></span><span class="sc">12,522</span></li><li class=""><span class="pos">5</span><span class="nm">James Ba<small>QC</small></span><span class="sc">11,772</span></li><li class=""><span class="pos">6</span><span class="nm">Ewa N<small>Finance</small></span><span class="sc">8,907</span></li><li class=""><span class="pos">7</span><span class="nm">Mark A<small>Artwork</small></span><span class="sc">8,260</span></li><li class=""><span class="pos">8</span><span class="nm">Jamie F<small>Install</small></span><span class="sc">7,427</span></li><li class=""><span class="pos">9</span><span class="nm">Dee T<small>Finance</small></span><span class="sc">6,481</span></li><li class=""><span class="pos">10</span><span class="nm">Russell W<small>Other</small></span><span class="sc">4,444</span></li><li class=""><span class="pos">11</span><span class="nm">Glen K<small>Other</small></span><span class="sc">4,019</span></li><li class=""><span class="pos">12</span><span class="nm">Emma S<small>Admin</small></span><span class="sc">3,887</span></li><li class=""><span class="pos">13</span><span class="nm">Patrick E<small>Projects</small></span><span class="sc">3,154</span></li><li class=""><span class="pos">14</span><span class="nm">Sonya L<small>Production</small></span><span class="sc">2,753</span></li><li class=""><span class="pos">15</span><span class="nm">Maria C<small>Production Control</small></span><span class="sc">2,635</span></li></ol>
       </div>
       <div class="card">
-        <div class="lb-head"><h2>Leaderboard</h2><span class="keys" id="lbCount2"></span></div>
-        <div class="seg" role="group" aria-label="Leaderboard view"><button data-view="players" aria-pressed="true">Players</button><button data-view="depts" aria-pressed="false">Departments</button></div>
-        <ol class="lb" id="lbEnd"></ol>
-        <div class="btn-row"><button class="btn btn-secondary btn-small" id="lbRefresh2">Refresh</button></div>
-        <p class="lb-note" id="lbNote2"></p>
+        <div class="lb-head"><h3>Departments</h3><span class="count">12 departments</span></div>
+        <ol class="lb"><li class="top"><span class="pos">1</span><span class="nm">R&amp;D<small>2 players · top elf Markuss K (20,257)</small></span><span class="sc">17,360</span></li><li class=""><span class="pos">2</span><span class="nm">Sales<small>1 player · top elf Dan D (13,436)</small></span><span class="sc">13,436</span></li><li class=""><span class="pos">3</span><span class="nm">VFF<small>1 player · top elf Joshua T (12,522)</small></span><span class="sc">12,522</span></li><li class=""><span class="pos">4</span><span class="nm">QC<small>1 player · top elf James Ba (11,772)</small></span><span class="sc">11,772</span></li><li class=""><span class="pos">5</span><span class="nm">Artwork<small>1 player · top elf Mark A (8,260)</small></span><span class="sc">8,260</span></li><li class=""><span class="pos">6</span><span class="nm">Finance<small>2 players · top elf Ewa N (8,907)</small></span><span class="sc">7,694</span></li><li class=""><span class="pos">7</span><span class="nm">Install<small>1 player · top elf Jamie F (7,427)</small></span><span class="sc">7,427</span></li><li class=""><span class="pos">8</span><span class="nm">Other<small>2 players · top elf Russell W (4,444)</small></span><span class="sc">4,232</span></li><li class=""><span class="pos">9</span><span class="nm">Admin<small>1 player · top elf Emma S (3,887)</small></span><span class="sc">3,887</span></li><li class=""><span class="pos">10</span><span class="nm">Projects<small>1 player · top elf Patrick E (3,154)</small></span><span class="sc">3,154</span></li><li class=""><span class="pos">11</span><span class="nm">Production<small>1 player · top elf Sonya L (2,753)</small></span><span class="sc">2,753</span></li><li class=""><span class="pos">12</span><span class="nm">Production Control<small>1 player · top elf Maria C (2,635)</small></span><span class="sc">2,635</span></li></ol>
+        <p class="note">Departments are ranked by the average of each player's best score.</p>
       </div>
     </div>
-  </section>
-  <section class="sec blush">
-    <div class="wrap">
-      <div class="eyebrow">Learn from it</div>
-      <h2>Where it went wrong</h2>
-      <p id="eReviewLine" style="max-width:680px;margin:0"></p>
-      <div class="guide" id="eReview"></div>
-    </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<footer><div class="wrap">Leach Colour Ltd · Dyson Wood Way, Bradley, Huddersfield, HD2 1GN · +44 1484 551200 · <a href="https://weareleach.com">weareleach.com</a> · Made for the 12 Days of Christmas</div></footer>
+<section class="sec blush signoff">
+  <div class="wrap">
+    <div class="eyebrow">See you next year</div>
+    <h2>Merry Christmas from everyone at Leach</h2>
+    <p>The elves are hanging up their loupes until next year. Thanks again for playing, and have a brilliant Christmas.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">Leach Colour Ltd · Dyson Wood Way, Bradley, Huddersfield, HD2 1GN · +44 1484 551200 · <a href="https://weareleach.com">weareleach.com</a> · Merry Christmas from everyone at Leach</div></footer>
 
 <script>
-{
-/* =====================================================================
-   ELF QC — Leach 12 Days of Christmas staff game
-   Single file, no libraries.
-
-   LIVE LEADERBOARD (optional): fill in SUPABASE_URL and SUPABASE_KEY
-   (publishable / anon key only — never a secret or service_role key).
-   Expects the table + Row Level Security policies in the setup notes.
-   Leave them blank and the leaderboard just keeps this device's scores.
-   ===================================================================== */
-const SUPABASE_URL = "https://mwjvqruutzliheowuyhk.supabase.co";   // e.g. "https://abcdefghijklmno.supabase.co"
-const SUPABASE_KEY = "sb_publishable_04VF-E7zsZXmhpUeHTEUeA_o_Ww-u9U";   // sb_publishable_... or legacy anon key
-const SUPABASE_TABLE = "elf_qc_scores";
-const OFFICIAL_SEED = "LEACH-ELFQC-2026";
-/* Departments for the clock-on dropdown and the department league. Edit freely.
-   If you use the shared leaderboard, the table needs a text column called "dept". */
-/* Staff names for the "Your name" dropdown: first name + surname initial (more letters where two would clash).
-   From the 1 Dec 2026 employee list. Add new starters here, keeping the same style. */
-const STAFF = ["Alan K", "Alan Y", "Amanda H", "Andy B", "Arkadiusz D", "Beau W", "Ben M", "Betty S", "Brady P", "Carolyn L", "Chris A", "Chris C", "Chris M", "Chris R", "Dan D", "Dan R", "Darren H", "Dave W", "Dee T", "Donna B", "Emily B", "Emma I", "Emma S", "Ewa N", "Ewa S", "Ferenc M", "Filomena M", "Gareth T", "Gareth W", "Glen K", "Hazel W", "Ian C", "Izabela K", "Jacek H", "Jack T", "James Ba", "James Bi", "James Chal", "James Char", "James J", "James W", "Jamie F", "Jason U", "Jodielee M", "John O", "Jordan M", "Jordan W", "Josh S", "Joshua T", "Kane C", "Katarzyna G", "Katarzyna P", "Katarzyna W", "Kelly H", "Kyle M", "Laia B", "Lee J", "Lucy C", "Lukasz S", "Lyndon P", "Maria C", "Mark A", "Mark C", "Mark W", "Markuss K", "Martin A", "Martin H", "Martin U", "Matthew S", "Matthew W", "Maurice F", "Melina S", "Mike W", "Nikkola K", "Patrick E", "Paul E", "Pawel R", "Phil H", "Rachel S", "Rick H", "Russell W", "Sonya L", "Sophie U", "Stephen W", "Tomasz M", "Will B", "Wioletta C"];
-const DEPTS = ["Accounts","Admin","Artwork","Despatch","Finance","Install","Mounting","Print","Production","Production Control","Projects","QC","R&D","Sales","VFF","Other"];
-
-/* ---------- helpers ---------- */
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
-function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const pick = (arr,r) => arr[Math.floor(r()*arr.length)];
-function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const store = (()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
-let UID = 0;
-
-/* ---------- prints ---------- */
-const TXT = (x,y,size,weight,fill,s,extra='') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Karla,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" ${extra}>${esc(s)}</text>`;
-function flakes(seed,n,maxY,skip){const r=rng(seed);let s='';for(let i=0;i<n;i++){const y=r()*maxY;if(skip&&y>skip[0]&&y<skip[1]){r();r();continue}s+=`<circle cx="${(r()*240).toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+r()*2.2).toFixed(1)}" fill="#fff" opacity=".8"/>`}return s}
-function star(cx,cy,R,r0,fill){let p=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rad=i%2?r0:R;p.push((cx+rad*Math.cos(a)).toFixed(1)+','+(cy+rad*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${fill}"/>`}
-
-/* print-design helpers: foil gold, shaded baubles, ornament dividers, sparkles, snowy pines */
-const GOLD = id => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="320"><stop offset="0" stop-color="#f7e4a8"/><stop offset=".45" stop-color="#d6ab55"/><stop offset="1" stop-color="#9c6f27"/></linearGradient>`;
-const BALL = (id,c,dk) => `<radialGradient id="${id}" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".16" stop-color="${c}"/><stop offset="1" stop-color="${dk}"/></radialGradient>`;
-const RADIAL = (id,a,b,cx=.5,cy=.42) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".8"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
-const divider = (cx,y,half,col,op=1) => `<g opacity="${op}"><path d="M${cx-half} ${y}H${cx-9}M${cx+9} ${y}H${cx+half}" stroke="${col}" stroke-width=".9"/><path d="M${cx} ${y-4}L${cx+4} ${y}L${cx} ${y+4}L${cx-4} ${y}Z" fill="${col}"/></g>`;
-const sparkle = (x,y,s,col) => `<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="${col}"/>`;
-const pine = (x,base,h,col) => {let s=`<rect x="${x-2}" y="${base-h*.08}" width="4" height="${h*.08}" fill="#3b2116"/>`;
-  for(let k=0;k<3;k++){const top=base-h+k*h*.28,th=h*.42,w=h*(.16+.09*k);
-    s+=`<path d="M${x} ${top}L${x-w} ${top+th}H${x+w}Z" fill="${col}"/><path d="M${x} ${top}L${x-w*.42} ${top+th*.42}Q${x-w*.2} ${top+th*.5} ${x} ${top+th*.44}Q${x+w*.2} ${top+th*.5} ${x+w*.42} ${top+th*.42}Z" fill="#fff"/>`}
-  return s};
-const snowflake = (x,y,s,col) => {let d='';for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),n=Math.sin(a),ex=x+c*s,ey=y+n*s,mx=x+c*s*.55,my=y+n*s*.55;
-    d+=`M${x} ${y}L${ex.toFixed(1)} ${ey.toFixed(1)}`;for(const t of [.6,-.6]){const b=a+t;d+=`M${mx.toFixed(1)} ${my.toFixed(1)}L${(mx+Math.cos(b)*s*.34).toFixed(1)} ${(my+Math.sin(b)*s*.34).toFixed(1)}`}}
-  return `<path d="${d}" stroke="${col}" stroke-width="1.3" stroke-linecap="round" fill="none"/>`};
-const holly = (x,y,sc,leaf,leaf2,berry) => `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M0 0C-5 -5 -9 -3 -12 -9C-14 -4 -19 -4 -24 -9C-25 -3 -30 -1 -36 -4C-32 3 -27 4 -26 10C-20 8 -16 11 -12 15C-10 9 -5 6 0 0Z" fill="${leaf}"/><path d="M0 0C5 -5 9 -3 12 -9C14 -4 19 -4 24 -9C25 -3 30 -1 36 -4C32 3 27 4 26 10C20 8 16 11 12 15C10 9 5 6 0 0Z" fill="${leaf2}"/><path d="M0 0L-28 2M0 0L28 2" stroke="#000" stroke-opacity=".18" stroke-width=".8"/>${[[-4,-4],[4,-3],[0,3]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4.4" fill="${berry}"/><circle cx="${a-1.4}" cy="${b-1.5}" r="1.3" fill="#fff" opacity=".7"/>`).join('')}</g>`;
-
-const PROD = {
-  card:{ name:'Christmas card',
-    text:{head:'Merry Christmas',sub:'from all at Leach'},
-    wrong:'Happy Easter', typo:['Merry Chirstmas','Mery Christmas','Merry Christmsa'], subtle:[{sub:'from all at Laech'},{sub:'form all at Leach'}],
-    draw(v,T,u){const [b,b2,fg]=[['#1a4a35','#0b2419','#f6f1e4'],['#7a1828','#3e0912','#fbefdc'],['#173260','#0a1631','#eef4ff']][v];
-      const cols=[['#d32a3b','#6e0d18'],['#ecc865','#8f6420'],['#2f8a52','#123f24'],['#f4f6f8','#8d99a8']], pal=[[0,1,0],[1,3,1],[3,1,0]][v];
-      const B=[[76,98,19],[120,128,26],[164,88,17]], g=`url(#g${u})`;
-      let defs=GOLD('g'+u)+RADIAL('vg'+u,b,b2); B.forEach((_,i)=>defs+=BALL(`b${i}_${u}`,...cols[pal[i]]));
-      let balls=''; B.forEach(([x,cy,r],i)=>{balls+=`<path d="M${x} 15V${cy-r-6}" stroke="${g}" stroke-width=".9"/><circle cx="${x}" cy="${cy-r-8}" r="2.6" fill="none" stroke="${g}" stroke-width="1"/><rect x="${x-5.5}" y="${cy-r-6}" width="11" height="7" rx="1.5" fill="${g}"/><circle cx="${x}" cy="${cy}" r="${r}" fill="url(#b${i}_${u})"/><path d="M${x-r*.98} ${cy-r*.12}Q${x} ${cy+r*.26} ${x+r*.98} ${cy-r*.12}" stroke="${g}" stroke-width="1.5" fill="none"/><path d="M${x-r*.9} ${cy+r*.36}Q${x} ${cy+r*.72} ${x+r*.9} ${cy+r*.36}" stroke="${g}" stroke-width=".8" fill="none" opacity=".8"/>`});
-      return{bg:`<defs>${defs}</defs><rect width="240" height="320" fill="url(#vg${u})"/><rect x="10" y="10" width="220" height="300" fill="none" stroke="${g}" stroke-width="1.6"/><rect x="15" y="15" width="210" height="290" fill="none" stroke="${g}" stroke-width=".6"/>${[[15,15],[225,15],[15,305],[225,305]].map(([x,y])=>`<path d="M${x} ${y-4}L${x+4} ${y}L${x} ${y+4}L${x-4} ${y}Z" fill="${g}"/>`).join('')}`,
-      illus:balls+sparkle(46,150,6,g)+sparkle(196,138,7,g)+sparkle(52,60,4,g)+sparkle(198,40,4,g)+sparkle(104,176,3.5,g)+sparkle(142,58,3,g),
-      text:TXT(120,198,8.5,700,g,'WITH WARMEST WISHES','letter-spacing="2.6"')+TXT(120,228,25,800,fg,T.head,'letter-spacing=".3"')+divider(120,246,48,g)+TXT(120,268,12,500,fg,T.sub,'letter-spacing=".8" opacity=".92"')+sparkle(120,292,4,g)}}},
-  poster:{ name:'Event poster',
-    text:{head:'Christmas Fair',sub:'Saturday 13 December · 10am–4pm',small:'Market Square, Huddersfield',strip:'Free entry · Mulled wine · Santa'},
-    wrong:'Easter Fair', typo:['Chirstmas Fair','Christmas Fiar','Christmas Fari'], subtle:[{small:'Market Sqaure, Huddersfield'},{sub:'Saturday 13 Decmber · 10am–4pm'},{strip:'Free entry · Muled wine · Santa'}],
-    draw(v,T,u){const [b,b2]=[['#173a6b','#0a1733'],['#4a1752','#1f0824'],['#11504a','#06221f']][v], g=`url(#g${u})`;
-      let rays='';for(let i=0;i<24;i+=2){const a=i*Math.PI/12,a2=a+Math.PI/12;rays+=`<path d="M120 112L${(120+300*Math.cos(a)).toFixed(1)} ${(112+300*Math.sin(a)).toFixed(1)}L${(120+300*Math.cos(a2)).toFixed(1)} ${(112+300*Math.sin(a2)).toFixed(1)}Z"/>`}
-      let bunt='';const fc=['#d32a3b','#ecc865','#2f8a52','#f4ead6'];for(let i=1;i<=11;i++){const t=i/12,x=(1-t)*(1-t)*10+2*(1-t)*t*120+t*t*230,y=(1-t)*(1-t)*16+2*(1-t)*t*42+t*t*16;bunt+=`<path d="M${(x-7).toFixed(1)} ${y.toFixed(1)}L${(x+7).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y+16).toFixed(1)}Z" fill="${fc[i%4]}"/>`}
-      return{bg:`<defs>${GOLD('g'+u)}${RADIAL('pb'+u,b,b2,.5,.35)}<radialGradient id="sg${u}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs><rect width="240" height="320" fill="url(#pb${u})"/><g fill="#fff" opacity=".05">${rays}</g><rect x="9" y="9" width="222" height="258" fill="none" stroke="${g}" stroke-width=".9" opacity=".85"/><rect y="276" width="240" height="44" fill="#b8243a"/><path d="M0 276H240" stroke="${g}" stroke-width="1.4"/>`,
-      illus:`<path d="M10 16Q120 68 230 16" stroke="#f4ead6" stroke-width="1" fill="none"/>`+bunt+`<circle cx="120" cy="112" r="74" fill="url(#sg${u})"/>`+star(120,112,54,22,g)+star(120,112,26,10.5,'#fbe7a6')+star(48,86,8,3.2,g)+star(194,74,6,2.5,g)+star(196,158,9,3.6,g)+star(42,164,5,2,g)+sparkle(70,140,4,'#fbe7a6')+sparkle(172,100,3.5,'#fbe7a6'),
-      text:TXT(120,206,27,800,'#fff',T.head,'letter-spacing=".4"')+TXT(120,228,11,700,g,T.sub,'letter-spacing=".5"')+divider(120,241,44,g,.9)+TXT(120,257,10.5,500,'#fff',T.small,'letter-spacing=".8" opacity=".85"')+TXT(120,302,11,700,'#fff',T.strip,'letter-spacing=".5"')}}},
-  wrap:{ name:'Gift wrap',
-    text:{head:"Season's Greetings"},
-    wrong:'Happy Easter', typo:["Season's Greetigns","Saeson's Greetings"], subtle:[{head:'Seasons Greetings'},{head:"Season's Greeting"}],
-    draw(v,T,u){const [b,b2,tr,ac]=[['#b3202c','#7e121d','#2f8a52','#ecc865'],['#165a33','#0b311b','#f4efe2','#d6ab55'],['#1e3a8a','#111f52','#f4efe2','#ecc865']][v];let pat='';
-      for(let k=0;k<7;k++){const y=20+46*k;if(y>122&&y<198)continue;for(let j=-1;j<6;j++){const x=20+50*j+(k%2?25:0);
-        pat+=(j+k)%2?snowflake(x,y,10,ac):`<path d="M${x} ${y-15}L${x+8} ${y-4}H${x+4}L${x+11} ${y+6}H${x-11}L${x-4} ${y-4}H${x-8}Z" fill="${tr}"/><rect x="${x-1.8}" y="${y+6}" width="3.6" height="4" fill="${ac}"/><circle cx="${x}" cy="${y-16}" r="2.2" fill="${ac}"/>`;
-        pat+=`<circle cx="${x+25}" cy="${y+23}" r="1.6" fill="${ac}" opacity=".8"/>`}}
-      return{bg:`<defs>${RADIAL('wb'+u,b,b2,.5,.5)}</defs><rect width="240" height="320" fill="url(#wb${u})"/><rect y="130" width="240" height="60" fill="#f7f1e3"/><path d="M0 135H240M0 185H240" stroke="${ac}" stroke-width="1.4"/><path d="M0 138.5H240M0 181.5H240" stroke="${ac}" stroke-width=".5"/>`,
-      illus:pat, text:TXT(120,165,14,800,b,T.head.toUpperCase(),'letter-spacing="2.2"')}}},
-  lightbox:{ name:'Lightbox graphic', glow:true,
-    text:{head:"Santa's Grotto",sub:'Open daily 10am–4pm',arrow:'This way →'},
-    wrong:"Bunny's Grotto", typo:["Santa's Grtoto","Satna's Grotto"], subtle:[{sub:'Open daliy 10am–4pm'},{arrow:'This wya →'}],
-    draw(v,T,u){const [t,bt]=[['#0b1f4a','#2b6cc4'],['#2a0b3f','#8a2a8c'],['#06322e','#1f8a74']][v];
-      return{bg:`<defs><linearGradient id="lg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${bt}"/></linearGradient><radialGradient id="cg${u}"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><radialGradient id="mg${u}"><stop offset="0" stop-color="#fff8e1" stop-opacity=".6"/><stop offset="1" stop-color="#fff8e1" stop-opacity="0"/></radialGradient></defs><rect width="240" height="320" fill="url(#lg${u})"/><circle cx="196" cy="46" r="34" fill="url(#mg${u})"/><circle cx="196" cy="46" r="13" fill="#fdf6e3"/><circle cx="191" cy="43" r="2.2" fill="#e9dfc4"/><circle cx="200" cy="51" r="1.6" fill="#e9dfc4"/><path d="M0 296 Q120 280 240 296 V320 H0Z" fill="#fff" opacity=".9"/>`,
-      illus:flakes(41+v,24,300,[92,294])+`<circle cx="120" cy="132" r="80" fill="url(#cg${u})"/>`+pine(36,170,74,'#0f3d2e')+pine(204,170,66,'#0f3d2e')+pine(64,172,44,'#145040')+pine(178,172,40,'#145040')
-        +`<path d="M0 170Q60 150 120 160T240 158V184H0Z" fill="#f4f8ff"/>`
-        +`<rect x="84" y="108" width="72" height="54" fill="#7a4528"/><path d="M84 119H156M84 130H156M84 141H156M84 152H156" stroke="#5e331c" stroke-width=".8"/>`
-        +`<rect x="145" y="74" width="11" height="24" fill="#5a2e1c"/><rect x="143" y="71" width="15" height="5" rx="2.5" fill="#fff"/>`
-        +`<path d="M68 116L120 70L172 116Z" fill="#3b2116"/><path d="M86 100L120 68L154 100Q146 95 139 100Q130 92 120 99Q110 92 101 100Q94 95 86 100Z" fill="#fff"/><path d="M66 116Q120 111 174 116" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>`
-        +`<rect x="91" y="124" width="18" height="16" fill="#ffcf6e"/><rect x="131" y="124" width="18" height="16" fill="#ffcf6e"/><path d="M100 124V140M91 132H109M140 124V140M131 132H149" stroke="#7a4528" stroke-width="1.6"/>`
-        +`<path d="M112 162V140Q120 131 128 140V162Z" fill="#8a1f2b"/><circle cx="120" cy="147" r="4.2" fill="none" stroke="#2f8a52" stroke-width="2.2"/><circle cx="120" cy="151" r="1.3" fill="#d32a3b"/>`
-        +sparkle(60,46,4,'#fff')+sparkle(150,30,3,'#fff')+sparkle(30,100,3,'#fff'),
-      text:TXT(120,206,26,800,'#fff',T.head,'letter-spacing=".4"')+TXT(120,228,13,700,'#ffe9a8',T.sub,'letter-spacing=".5"')+`<rect x="68" y="250" width="104" height="30" rx="15" fill="#fff"/>`+TXT(120,270,14,800,t,T.arrow),
-      frame:`<rect x="-7" y="-7" width="254" height="334" rx="7" fill="none" stroke="#2c2c2c" stroke-width="14"/><rect x="-14" y="-14" width="268" height="348" rx="10" fill="none" stroke="#4a4a4a" stroke-width="1.5"/>`}}},
-  tag:{ name:'Gift tag', shape:'M34 0 H206 L240 34 V320 H0 V34 Z',
-    text:{head:'Do not open',sub:'until 25 December',small:'Love from Santa x'},
-    wrong:'Open me now', typo:['Do not opne','Do nto open'], subtle:[{sub:'until 25 Decmeber'},{small:'Love form Santa x'}],
-    draw(v,T,u){const [b,fg,leaf,leaf2,berry]=[['#c89b62','#2b1d10','#2f6e43','#245a36','#b81d2c'],['#efe6d2','#7a1626','#2f7d4a','#256a3d','#c8202f'],['#b8323c','#fff','#f3dc9b','#e3c57a','#fff']][v];
-      let fib='';const r=rng(31+v);for(let i=0;i<40;i++){const x=r()*240,y=r()*320,a=r()*Math.PI;fib+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*7).toFixed(1)} ${(Math.sin(a)*7).toFixed(1)}`}
-      return{bg:`<rect width="240" height="320" fill="${b}"/><path d="${fib}" stroke="${fg}" stroke-opacity=".07" stroke-width=".8"/><path d="M40 12 H200 L228 40 V308 H12 V40 Z" fill="none" stroke="${fg}" stroke-opacity=".55" stroke-width=".9"/><path d="M43 17 H197 L223 43 V303 H17 V43 Z" fill="none" stroke="${fg}" stroke-opacity=".35" stroke-width=".7" stroke-dasharray="1.5 3"/>`,
-      illus:holly(120,262,1.5,leaf,leaf2,berry)+sparkle(60,264,5,fg)+sparkle(180,264,5,fg),
-      text:star(120,96,6,2.5,fg)+TXT(120,130,20,800,fg,T.head.toUpperCase(),'letter-spacing="2.4"')+TXT(120,156,14,500,fg,T.sub,'letter-spacing=".4"')+divider(120,180,44,fg,.6)+TXT(120,208,14,700,fg,T.small),
-      top:`<circle cx="120" cy="30" r="8" fill="#0b0b0b" stroke="#b08d58" stroke-width="3.2"/><circle cx="120" cy="30" r="10.6" fill="none" stroke="#6e5530" stroke-width=".6"/><path d="M120 22 C124 6 140 -4 152 -12" stroke="#e9e2d6" stroke-width="2" fill="none"/>`}}},
-  pudding:{ name:'Pudding label',
-    text:{head:'Christmas Pudding',sub:'Serves 8 · Matured for 12 months',small:'Best before: see base',band:'TRADITIONAL RECIPE'},
-    wrong:'Easter Pudding', typo:['Christmas Pudidng','Chrsitmas Pudding'], subtle:[{sub:'Severs 8 · Matured for 12 months'},{small:'Best brefore: see base'},{band:'TRADITONAL RECIPE'}],
-    draw(v,T,u){const c=['#f4ead2','#eef3e6','#f6e7e7'][v], R='#7a1626', g=`url(#g${u})`;let rais='';const r=rng(5+v);for(let i=0;i<14;i++)rais+=`<circle cx="${(-44+r()*88).toFixed(1)}" cy="${(-6+r()*34).toFixed(1)}" r="2.4" fill="#2e1a0e"/>`;
-      return{bg:`<defs>${GOLD('g'+u)}<radialGradient id="pd${u}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#85522f"/><stop offset="1" stop-color="#3a1f10"/></radialGradient></defs><rect width="240" height="320" fill="${R}"/><rect x="8" y="8" width="224" height="304" rx="3" fill="${c}"/><rect x="13" y="13" width="214" height="294" rx="2" fill="none" stroke="${g}" stroke-width=".9"/><circle cx="120" cy="138" r="64" fill="#fff" opacity=".5"/><circle cx="120" cy="138" r="64" fill="none" stroke="${R}" stroke-width="1.5"/><circle cx="120" cy="138" r="58.5" fill="none" stroke="${g}" stroke-width=".9" stroke-dasharray="2 2.6"/><path d="M28 20H212L204 32L212 44H28L36 32Z" fill="${R}"/><path d="M36 24H204M36 40H204" stroke="${g}" stroke-width=".6"/>`,
-      illus:`<g transform="translate(120 152) scale(.8)"><ellipse cy="34" rx="82" ry="12" fill="#fff" stroke="#cfcfcf"/><path d="M-62 32 Q-64 -52 0 -54 Q64 -52 62 32Z" fill="url(#pd${u})"/>${rais}<path d="M-50 -28 Q-30 -60 0 -56 Q34 -58 50 -28 Q42 -16 36 -26 Q28 -10 20 -24 Q10 -8 0 -22 Q-10 -6 -18 -22 Q-28 -8 -34 -24 Q-42 -14 -50 -28Z" fill="#fffaf0"/><path d="M-30 -44Q-14 -54 6 -52" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/></g>`+holly(120,104,.62,'#2f7d4a','#256a3d','#c8202f')+sparkle(70,96,4,g)+sparkle(172,92,4,g),
-      text:TXT(120,32,9.5,700,'#fff',T.band,'letter-spacing="2.2" dominant-baseline="middle"')+TXT(120,234,20,800,R,T.head,'letter-spacing=".3"')+divider(120,247,52,g)+TXT(120,266,10.5,600,'#3a3a3a',T.sub,'letter-spacing=".3"')+TXT(120,292,9.5,500,'#666',T.small,'letter-spacing=".6"')}}}
-};
-const PRODS = Object.keys(PROD);
-
-const FAULTS = {
-  upside:{t:1,label:'Printed upside down'},
-  mirror:{t:1,label:'Mirror-printed: the text is back to front'},
-  splat:{t:1,label:'Big ink splodge'},
-  crease:{t:1,label:'Creased on the way through'},
-  wrong:{t:1,label:"Wrong message: it's Christmas, not Easter!"},
-  noY:{t:2,label:'Missing yellow ink: the colours have gone cold'},
-  noM:{t:2,label:'Missing magenta ink: the reds have turned yellow'},
-  noC:{t:2,label:'Missing cyan ink: the greens and blues have gone wrong'},
-  cast:{t:2,label:'Colour cast: everything has a green tinge'},
-  misreg:{t:2,label:"Out of alignment: the colours don't line up"},
-  banding:{t:2,label:'Banding: streaky lines from a blocked nozzle'},
-  typo:{t:2,label:'Spelling mistake'},
-  deadled:{t:2,label:'Dead LEDs: a dark patch on the lightbox',only:'lightbox'},
-  speck:{t:3,label:'A speck of debris on the print'},
-  skew:{t:3,label:'Printed skew: not square to the sheet'},
-  trim:{t:3,label:'Text runs off the edge: no safe margin'},
-  nobleed:{t:3,label:'No bleed: a white sliver down one edge',not:['tag']},
-  subtle:{t:3,label:'Typo in the small print'},
-  lowres:{t:3,label:'Low-res artwork: the picture is fuzzy'},
-  hotspot:{t:3,label:'LED hot spots showing through the graphic',only:'lightbox'}
-};
-const POOLS = [
-  ['upside','mirror','splat','crease','wrong','wrong','upside','splat'],
-  ['noY','noM','noC','cast','misreg','banding','typo','typo','deadled','crease','wrong'],
-  ['misreg','banding','typo','cast','noY','speck','skew','trim','nobleed','lowres','subtle','hotspot','deadled'],
-  ['speck','skew','trim','nobleed','lowres','subtle','subtle','hotspot','misreg','banding','typo','speck']
-];
-const SHIFTS = [
-  {ms:6000, title:'Clocking on', text:"Nice and steady to start: 6 seconds per print. Look for the howlers: upside down, back to front, ink splodges, creases and the odd Easter greeting."},
-  {ms:4500, title:'The belt speeds up', text:'4.5 seconds each. Now watch the colour and the words: missing inks, colour casts, colours out of alignment, banding, dead LEDs and spelling mistakes.'},
-  {ms:3500, title:'Sneaky stuff', text:'3.5 seconds each. Faults get smaller: specks of debris, skewed prints, missing bleed, fuzzy artwork, text off the edge and typos in the small print.'},
-  {ms:2700, title:'Last shift before the sleigh', text:"2.7 seconds each, and it's mostly the subtle stuff. Hold your nerve."}
-];
-
-function art(it){
-  const uid = ++UID, P = PROD[it.prod], f = it.fault, r = rng(it.seed);
-  const T = Object.assign({}, P.text); let label = f ? FAULTS[f].label : '';
-  if(f==='wrong') T.head = P.wrong;
-  if(f==='typo'){ T.head = pick(P.typo,r); label = `Spelling mistake: “${T.head}”`; }
-  if(f==='subtle'){ const o = pick(P.subtle,r); Object.assign(T,o); label = `Typo in the small print: “${Object.values(o)[0]}”`; }
-  if(f==='nobleed' && it.prod==='lightbox') label = "Graphic's short: white gap at the frame";
-  const d = P.draw(it.v,T,uid);
-  const shape = P.shape ? `<path d="${P.shape}"/>` : `<rect width="240" height="320"/>`;
-  let defs = `<clipPath id="c${uid}">${shape}</clipPath>`, tf='', flt='', illusF='', textT='', over='';
-  if(f==='upside') tf='rotate(180 120 160)';
-  if(f==='mirror') tf='translate(240 0) scale(-1 1)';
-  if(f==='skew') tf=`rotate(${(r()<.5?-1:1)*2.6} 120 160)`;
-  const ct = ch => `<feComponentTransfer><feFunc${ch} type="linear" slope=".12" intercept=".88"/></feComponentTransfer>`;
-  if(f==='noY'){defs+=`<filter id="f${uid}" color-interpolation-filters="sRGB">${ct('B')}</filter>`;flt=`url(#f${uid})`}
-  if(f==='noM'){defs+=`<filter id="f${uid}" color-interpolation-filters="sRGB">${ct('G')}</filter>`;flt=`url(#f${uid})`}
-  if(f==='noC'){defs+=`<filter id="f${uid}" color-interpolation-filters="sRGB">${ct('R')}</filter>`;flt=`url(#f${uid})`}
-  if(f==='cast'){defs+=`<filter id="f${uid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".72 .12 0 0 0  .05 .95 .05 0 .07  0 .12 .66 0 0  0 0 0 1 0"/></filter>`;flt=`url(#f${uid})`}
-  if(f==='misreg'){const dx=(r()<.5?-1:1)*3.6;defs+=`<filter id="f${uid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="${dx}" dy="2.2" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb"/><feComposite in="r2" in2="gb" operator="arithmetic" k2="1" k3="1"/></filter>`;flt=`url(#f${uid})`}
-  if(f==='lowres'){defs+=`<filter id="b${uid}"><feGaussianBlur stdDeviation="2.5"/></filter>`;illusF=` filter="url(#b${uid})"`}
-  if(f==='trim') textT=` transform="translate(${(r()<.5?-1:1)*50} 0)"`;
-  if(f==='banding'){let y=8+r()*14;while(y<320){over+=`<rect y="${y.toFixed(1)}" width="240" height="${(1.6+r()*2.2).toFixed(1)}" fill="${r()<.6?'#fff':'#000'}" opacity="${(.24+r()*.16).toFixed(2)}"/>`;y+=12+r()*22}}
-  if(f==='speck'){const x=(34+r()*172).toFixed(1),y=(44+r()*236).toFixed(1);over+=`<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" opacity=".8"/><circle cx="${x}" cy="${y}" r="2.5" fill="#1a1a1a"/>`}
-  if(f==='splat'){const x=50+r()*140,y=70+r()*190,ink=pick(['#00a0e3','#e5007e','#ffd400'],r);let s=`<circle cx="${x}" cy="${y}" r="22" fill="${ink}"/>`;for(let i=0;i<7;i++){const a=r()*6.28,dd=14+r()*22;s+=`<circle cx="${(x+Math.cos(a)*dd).toFixed(1)}" cy="${(y+Math.sin(a)*dd).toFixed(1)}" r="${(3+r()*9).toFixed(1)}" fill="${ink}"/>`}over+=s}
-  if(f==='crease'){const a=90+r()*50,c=Math.floor(r()*4),m=['','translate(240 0) scale(-1 1)','translate(0 320) scale(1 -1)','translate(240 320) scale(-1 -1)'][c];over+=`<g transform="${m}"><path d="M${240-a} 0 L240 0 L240 ${a}Z" fill="#000" opacity=".14"/><path d="M${240-a} 0 L240 ${a}" stroke="#fff" stroke-width="1.6" opacity=".85"/><path d="M${242-a} 0 L240 ${a-2}" stroke="#000" stroke-width="1.2" opacity=".35" transform="translate(-3 3)"/></g>`}
-  if(f==='nobleed'){over+=[`<rect width="5" height="320" fill="#fff"/>`,`<rect x="235" width="5" height="320" fill="#fff"/>`,`<rect width="240" height="5" fill="#fff"/>`,`<rect y="315" width="240" height="5" fill="#fff"/>`][Math.floor(r()*4)]}
-  if(f==='deadled'){const pts=[[30,40],[210,40],[30,280],[210,280],[120,30],[40,160],[200,160]];const [x,y]=pick(pts,r);defs+=`<radialGradient id="d${uid}"><stop offset="0" stop-color="#000" stop-opacity=".72"/><stop offset=".55" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;over+=`<circle cx="${x}" cy="${y}" r="90" fill="url(#d${uid})"/>`}
-  if(f==='hotspot'){for(let x=13;x<240;x+=26)for(let y=13;y<320;y+=26)over+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff" opacity=".17"/>`}
-  const svg = `<svg viewBox="-16 -16 272 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(P.name)}"><defs>${defs}</defs>
-    ${P.shape?`<path d="${P.shape}" fill="#fff"/>`:'<rect width="240" height="320" fill="#fff"/>'}
-    <g clip-path="url(#c${uid})"><g${tf?` transform="${tf}"`:''}${flt?` filter="${flt}"`:''}>${d.bg}<g${illusF}>${d.illus}</g><g${textT}>${d.text}</g></g>${over}</g>${d.frame||''}${d.top||''}</svg>`;
-  return {svg, label, glow:!!P.glow};
-}
-
-/* ---------- jokes ---------- */
-const REAL = [
-  ['Who hides in the bakery at Christmas?','A mince spy.'],
-  ['What do you call a cat on the beach at Christmas?','Sandy Claws.'],
-  ['What do snowmen have for breakfast?','Frosties.'],
-  ['Why did Rudolph get a bad school report?','He went down in history.'],
-  ["What's the most popular wine at Christmas?","“I don't like sprouts!”"],
-  ['Why are Christmas trees so bad at knitting?','They keep dropping their needles.'],
-  ['What do you call an obnoxious reindeer?','Rude-olph.'],
-  ['How does Good King Wenceslas like his pizzas?','Deep pan, crisp and even.'],
-  ['What do you get if you cross a snowman with a vampire?','Frostbite.'],
-  ['Why did the turkey join the band?','Because it had the drumsticks.'],
-  ['What did Adam say on the day before Christmas?',"“It's Christmas, Eve!”"],
-  ['What do you call a snowman with a six-pack?','An abdominal snowman.']
-];
-const AI = [
-  ['Why did the bauble go to therapy?','It kept getting hung up on things.'],
-  ["What do you call an elf who's just won the lottery?",'Welfy.'],
-  ['Why was the Christmas pudding so embarrassed?','Somebody set it on fire in front of the whole family.'],
-  ['Why do snowmen make terrible secret-keepers?','They melt under pressure.'],
-  ['Why did the tinsel dump the Christmas tree?','It felt like it was being strung along.'],
-  ['Why did the elf bring a ladder to the office party?','He heard the drinks were on the house.'],
-  ["What's the worst thing about being a Christmas tree?","One month you're the centre of attention, the next you're out by the bins."],
-  ['What did the sprout say to the parsnip?',"“Don't look at me, I didn't ask to be invited either.”"],
-  ['Why did the reindeer fail his driving test?','He kept parking on the roof.'],
-  ['Why is the advent calendar always so calm?','It takes things one day at a time.'],
-  ['Why did the robin get the job on the Christmas card?','He was the only one who turned up in uniform.'],
-  ['Why are elves so good at keeping secrets?',"They've had centuries of practice wrapping things up."]
-];
-
-/* ---------- run builder (same for everyone on official runs) ---------- */
-function buildRun(seedStr){
-  const r = rng(hashStr(seedStr)); const shifts=[]; let last=null;
-  for(let s=0;s<4;s++){
-    const flags = shuffle([1,1,1,1,1,0,0,0,0,0],r); const items=[]; let lastF=null;
-    for(let i=0;i<10;i++){
-      let fault=null, prod;
-      if(flags[i]){
-        do fault=pick(POOLS[s],r); while(fault===lastF);
-        lastF=fault; const F=FAULTS[fault];
-        if(F.only) prod=F.only; else { let n=0; do prod=pick(PRODS,r); while(((F.not&&F.not.includes(prod))||(prod===last&&r()<.85))&&++n<50); }
-      } else { let n=0; do prod=pick(PRODS,r); while(prod===last&&r()<.85&&++n<50); }
-      last=prod; items.push({prod, v:Math.floor(r()*3), fault, seed:Math.floor(r()*1e9)});
-    }
-    shifts.push(items);
-  }
-  const ro=shuffle([...REAL.keys()],r), ao=shuffle([...AI.keys()],r), pairs=[];
-  for(let k=0;k<9;k++) pairs.push({real:REAL[ro[k]], ai:AI[ao[k]], realLeft:r()<.5});
-  return {shifts, pairs};
-}
-
-/* ---------- game state ---------- */
-const S = {};
-const MAX_LIVES = 5;
-const LIFE_PATH='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z';
-function flashClass(node,cls,ms){node.classList.remove(cls);void node.getBoundingClientRect();node.classList.add(cls);clearTimeout(node['_t'+cls]);node['_t'+cls]=setTimeout(()=>node.classList.remove(cls),ms)}
-function lifeFx(txt){const w=$('hLives').parentNode,f=document.createElement('span');f.className='lifefx';f.textContent=txt;w.appendChild(f);setTimeout(()=>f.remove(),1500)}
-function renderLives(){
-  const el=$('hLives'), now=Math.max(0,S.lives), prev=S.prevLives==null?now:S.prevLives;
-  if(el.children.length!==MAX_LIVES) el.innerHTML=Array.from({length:MAX_LIVES},()=>`<svg class="life" viewBox="0 0 24 24" aria-hidden="true"><path d="${LIFE_PATH}"/></svg>`).join('');
-  [...el.children].forEach((st,i)=>{st.classList.toggle('on',i<now);st.classList.toggle('off',i>=now)});
-  if(now<prev){flashClass(el.children[Math.min(now,MAX_LIVES-1)],'lost-now',800);flashClass(el,'hit',550);lifeFx(prev-now>1?`\u2212${prev-now} lives`:'\u22121 life')}
-  else if(now>prev){flashClass(el.children[now-1],'gain',850);lifeFx('+1 life')}
-  el.classList.toggle('last',now===1);
-  $('hLivesL').textContent=now===1?'Last life!':'Lives'; $('hLivesL').classList.toggle('warn',now===1);
-  el.setAttribute('aria-label',now===1?'Last life':now+' lives left');
-  S.prevLives=now;
-}
-function show(id){for(const s of ['screen-start','screen-game','screen-bonus','screen-end'])$(s).hidden=(s!==id);document.body.classList.toggle('playing',id==='screen-game'||id==='screen-bonus');window.scrollTo(0,0)}
-function hud(){
-  $('hScore').textContent=S.score.toLocaleString('en-GB');
-  $('hCombo').textContent='×'+mult();
-  $('hShiftL').textContent=`Shift ${S.shift+1} of 4`;
-  $('hItem').textContent=`Print ${Math.min(S.idx+1,10)}/10`;
-  renderLives();
-}
-const mult = () => Math.min(4, 1+Math.floor(Math.max(0,S.streak-1)/5));
-function elf(mood){
-  const m={happy:['M41 80 Q50 88 59 80','M34 56 L45 57 M55 57 L66 56'],cross:['M41 84 Q50 77 59 84','M34 53 L45 58 M55 58 L66 53'],calm:['M42 81 H58','M34 56 L45 57 M55 57 L66 56']}[mood];
-  $('elfMouth').setAttribute('d',m[0]);$('elfBrow').setAttribute('d',m[1]);
-}
-function setButtons(on){$('btnReject').disabled=!on;$('btnPass').disabled=!on;S.accept=on}
-function feedback(html,bad){const f=$('fb');f.innerHTML=html;f.className='fb'+(bad?' bad':'')}
-
-function startGame(mode){
-  const nm=$('pname').value.trim(), dept=$('pdept').value;
-  if(mode==='official'&&!nm){$('nameErr').textContent='Pick your name first so we know who to give the prize to.';$('pname').focus();return}
-  if(mode==='official'&&!dept){$('nameErr').textContent='Pick your department too, so your score counts for the team.';$('pdept').focus();return}
-  $('nameErr').textContent=''; if(nm) store.setItem('leach_elfqc_name',nm); if(dept) store.setItem('leach_elfqc_dept',dept);
-  Object.assign(S,{mode,name:nm||'Practice',dept,run:buildRun(mode==='official'?OFFICIAL_SEED:'P'+Date.now()+Math.random()),
-    shift:0,idx:0,score:0,lives:MAX_LIVES,prevLives:MAX_LIVES,streak:0,best:0,accept:false,timerOn:false,
-    st:{checked:0,faulty:0,caught:0,missed:0,binnedGood:0,slow:0,jokes:0,jokesSeen:0,extraLives:0}, log:[]});
-  show('screen-game'); feedback('',false); elf('calm'); hud(); shiftIntro();
-}
-function overlay(html){$('overlayCard').innerHTML=html;$('overlay').hidden=false;const b=$('overlayCard').querySelector('button');if(b)setTimeout(()=>b.focus(),30)}
-function shiftIntro(){
-  const sh=SHIFTS[S.shift]; $('itemHost').innerHTML=''; $('tfill').style.transform='scaleX(1)'; setButtons(false); hud();
-  overlay(`<div class="eyebrow">Shift ${S.shift+1} of 4</div><h2>${esc(sh.title)}</h2><p>${esc(sh.text)}</p><div class="btn-row"><button class="btn btn-primary" id="goShift">Start shift →</button></div>`);
-  $('goShift').onclick=()=>{$('overlay').hidden=true;S.idx=0;hud();nextItem()};
-}
-function nextItem(){
-  if(S.idx>=10){endShift();return}
-  hud(); const it=S.run.shifts[S.shift][S.idx]; const a=art(it); S.cur={it,a};
-  const host=$('itemHost'); host.innerHTML=`<div class="item${a.glow?' glow':''}" id="curItem">${a.svg}</div>`;
-  const el=$('curItem'); $('belt').classList.add('run');
-  const anim=el.animate([{transform:'translateX(-50%) translateX(-75vw)'},{transform:'translateX(-50%)'}],{duration:380,easing:'cubic-bezier(.2,.8,.25,1)'});
-  anim.onfinish=()=>{$('belt').classList.remove('run');S.t0=performance.now();S.dur=SHIFTS[S.shift].ms;S.timerOn=true;S.paused=0;setButtons(true);requestAnimationFrame(tick)};
-}
-function tick(now){
-  if(!S.timerOn) return;
-  if(document.hidden){requestAnimationFrame(tick);return}
-  const rem=Math.max(0,1-(now-S.t0)/S.dur); $('tfill').style.transform=`scaleX(${rem})`;
-  if(rem<=0){decide(null);return}
-  requestAnimationFrame(tick);
-}
-document.addEventListener('visibilitychange',()=>{if(!S.timerOn)return;if(document.hidden)S.hiddenAt=performance.now();else if(S.hiddenAt){S.t0+=performance.now()-S.hiddenAt;S.hiddenAt=0}});
-
-const PASS_LINES=["Lovely. Off to the sleigh.","Spot on, that one's perfect.","Passed. Santa will be chuffed.","Clean print. Ship it!","Perfect. Next!"];
-function decide(choice){
-  if(!S.accept) return; setButtons(false); S.timerOn=false;
-  const now=performance.now(), rem=choice?Math.max(0,1-(now-S.t0)/S.dur):0;
-  const {it,a}=S.cur, faulty=!!it.fault; S.st.checked++; if(faulty)S.st.faulty++;
-  let ok, pts=0, msg, lost=false;
-  if(choice===null){
-    S.st.slow++;
-    if(faulty){lost=true;S.st.missed++;msg=`Too slow, and it had a fault! ${esc(a.label)}`} else {msg='Too slow. It went out unchecked, so no points.'}
-    ok=false; S.streak=0;
-  } else if(faulty&&choice==='reject'){ok=true;S.st.caught++;msg=`Good catch! ${esc(a.label)}`}
-  else if(!faulty&&choice==='pass'){ok=true;msg=pick(PASS_LINES,Math.random)}
-  else if(faulty){ok=false;lost=true;S.st.missed++;msg=`Missed it! ${esc(a.label)}`}
-  else {ok=false;lost=true;S.st.binnedGood++;msg='That one was perfect! Binned for nothing.'}
-  if(ok){S.streak++;S.best=Math.max(S.best,S.streak);pts=(100+Math.round(50*rem))*mult();S.score+=pts}
-  else if(choice!==null||faulty) S.streak=0;
-  if(lost) S.lives--;
-  S.log.push([S.shift,S.idx,it.fault||'ok',choice||'slow',pts]);
-  elf(ok?'happy':(lost?'cross':'calm'));
-  feedback((pts?`<span class="pts">+${pts}</span>`:'')+`<span>${msg}</span>`, !ok&&lost);
-  const el=$('curItem'); const out=(choice==='reject')
-    ?[{transform:'translateX(-50%)',opacity:1},{transform:'translateX(-50%) translateY(70%) rotate(14deg) scale(.7)',opacity:0}]
-    :[{transform:'translateX(-50%)',opacity:1},{transform:'translateX(-50%) translateX(42vw) scale(.4)',opacity:0}];
-  $('belt').classList.add('run');
-  const an=el.animate(out,{duration:360,easing:'ease-in',fill:'forwards'});
-  S.idx++; hud();
-  an.onfinish=()=>{$('belt').classList.remove('run');
-    if(S.lives<=0){setTimeout(()=>endGame(false),700);return}
-    setTimeout(nextItem, ok?140:420)};
-}
-function endShift(){ if(S.shift<3) bonusRound(); else endGame(true) }
-
-/* ---------- bonus ---------- */
-function bonusRound(){
-  S.bk=0; S.bRight=0; show('screen-bonus'); $('bEyebrow').textContent=`Cracker break ${S.shift+1} of 3`; showJoke();
-}
-function showJoke(){
-  const p=S.run.pairs[S.shift*3+S.bk]; const cards=p.realLeft?[['real',p.real],['ai',p.ai]]:[['ai',p.ai],['real',p.real]];
-  $('bCount').textContent=`Joke ${S.bk+1} of 3 · 200 points each · 15 seconds`;
-  $('jokes').innerHTML=cards.map(([k,j],i)=>`<button class="joke" data-k="${k}"><q>${esc(j[0])}</q><span class="ans">${esc(j[1])}</span><span class="verdict"></span></button>`).join('');
-  $('bfb').innerHTML=''; $('bNext').hidden=true; S.bOpen=true;
-  for(const b of $('jokes').querySelectorAll('.joke')) b.onclick=()=>answerJoke(b.dataset.k,b);
-  S.bt0=performance.now(); const bt=now=>{if(!S.bOpen)return;const rem=Math.max(0,1-(now-S.bt0)/15000);$('btfill').style.transform=`scaleX(${rem})`;if(rem<=0){answerJoke(null,null);return}requestAnimationFrame(bt)};requestAnimationFrame(bt);
-}
-function answerJoke(k,btn){
-  if(!S.bOpen) return; S.bOpen=false; S.st.jokesSeen++;
-  for(const b of $('jokes').querySelectorAll('.joke')){b.disabled=true;b.classList.add(b.dataset.k);b.querySelector('.verdict').textContent=b.dataset.k==='real'?'Real cracker joke':'Written by AI'}
-  if(btn) btn.classList.add('picked');
-  let msg; if(k==='real'){S.bRight++;S.st.jokes++;S.score+=200;msg='<span class="pts">+200</span><span>Correct, that one came out of a real cracker.</span>'}
-  else msg=k?'<span>Nope, that one was the AI. Convincing groaner though.</span>':"<span>Time's up!</span>";
-  $('bfb').innerHTML=msg; $('bfb').className='fb'+(k==='real'?'':' bad');
-  S.bk++; const last=S.bk>=3; $('bNext').hidden=false;
-  $('bNext').textContent=last?'Back to the belt →':'Next joke →'; $('bNext').focus();
-  $('bNext').onclick=()=>{
-    if(!last){showJoke();return}
-    let note=`You got ${S.bRight} of 3.`;
-    if(S.bRight===3&&S.lives<MAX_LIVES){S.lives++;S.st.extraLives++;note+=' Full marks, so have an extra life!'} else if(S.bRight===3) note+=' Full marks! (Your lives are already full.)';
-    S.shift++; show('screen-game'); feedback(`<span>Cracker break over. ${note}</span>`,false); elf(S.bRight===3?'happy':'calm'); shiftIntro();
-  };
-}
-
-/* ---------- end ---------- */
-const MAX_SCORE = (()=>{let t=0;for(let s=1;s<=40;s++)t+=150*Math.min(4,1+Math.floor((s-1)/5));return t+9*200})();
-function title(sc){const f=sc/MAX_SCORE;return f>=.6?['Head','Elf']:f>=.42?['Senior QC','Elf']:f>=.26?['QC','Elf']:f>=.12?['Trainee','Elf']:['Lump of','Coal']}
-async function endGame(finished){
-  S.timerOn=false; setButtons(false); $('overlay').hidden=true;
-  const [a,b]=title(S.score); show('screen-end');
-  $('eEyebrow').textContent=finished?'Shift over · The sleigh is loaded':'Out of lives · The sleigh left without you';
-  $('eTitle').innerHTML=`${esc(a)} <span>${esc(b)}</span>`;
-  $('eLine').textContent=finished?`You checked all 40 prints. ${S.st.caught} faults caught out of ${S.st.faulty}.`:`You made it through ${S.st.checked} prints before running out of lives.`;
-  $('eScore').textContent=S.score.toLocaleString('en-GB');
-  const st=S.st; $('eStats').innerHTML=[[st.caught+' / '+st.faulty,'faults caught'],[st.binnedGood,'perfect prints binned'],[S.best,'best combo run'],[st.jokes+' / '+st.jokesSeen,'real jokes spotted']].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  renderReview();
-  if(S.mode!=='official'){$('eSubmit').textContent='Practice run: this score doesn\'t go on the leaderboard. Hit "Play for the prize" from the start screen when you\'re ready.';}
-  else {$('eSubmit').textContent='Saving your score…'; const ok=await submitScore(); $('eSubmit').textContent=ok?`Score saved for ${S.name}. Your best score is the one that counts.`:"Couldn't reach the leaderboard. Take a screenshot of this page as proof!";}
-  renderBoards();
-}
-
-/* ---------- mistake review ---------- */
-function renderReview(){
-  const wrong=S.log.filter(([,,f,c])=>c==='slow'||(f==='ok')!==(c==='pass'));
-  $('eReview').innerHTML=wrong.map(([s,i,f,c])=>{
-    const a=art(S.run.shifts[s][i]), good=f==='ok';
-    const head=c==='slow'?(good?'Too slow':'Too slow, and it was faulty'):(good?'Binned a perfect print':'Passed a faulty print');
-    return `<figure class="${good?'ok':''}">${a.svg}<figcaption>${esc(head)}<small>Shift ${s+1} · ${esc(good?'Nothing wrong with this one':a.label)}</small></figcaption></figure>`;
-  }).join('');
-  const n=wrong.length;
-  $('eReviewLine').className=n?'':'review-none';
-  $('eReviewLine').textContent=n?`${n} ${n===1?'print':'prints'} you got wrong, and what gave ${n===1?'it':'them'} away. Prints with a magenta border were perfect and should have been passed.`:'Not a single wrong call. Proper Head Elf.';
-}
-
-/* ---------- leaderboard ---------- */
-const LB_LOCAL='leach_elfqc_scores';
-const sbReady=()=>!!(SUPABASE_URL&&SUPABASE_KEY);
-const sbHeaders=()=>({'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY});
-async function submitScore(){
-  const row={name:S.name.slice(0,40),dept:S.dept,total:S.score,code:Date.now().toString(36)+Math.random().toString(36).slice(2,8),mode:'official',played_at:new Date().toISOString(),details:{st:S.st,best:S.best,log:S.log}};
-  if(!sbReady()){try{const a=JSON.parse(store.getItem(LB_LOCAL)||'[]');a.push({name:row.name,dept:row.dept,total:row.total,played_at:row.played_at});store.setItem(LB_LOCAL,JSON.stringify(a.slice(-500)))}catch(e){}return true}
-  try{const r=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`,{method:'POST',headers:{...sbHeaders(),'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)});return r.ok}catch(e){return false}
-}
-async function fetchScores(){
-  if(!sbReady()){try{return JSON.parse(store.getItem(LB_LOCAL)||'[]')}catch(e){return[]}}
-  try{const r=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=name,dept,total,played_at&mode=eq.official&order=total.desc&limit=2000`,{headers:sbHeaders()});if(!r.ok)return null;return await r.json()}catch(e){return null}
-}
-function bestPerName(rows){const m=new Map();for(const x of rows){const k=String(x.name).trim().toLowerCase();if(!m.has(k)||x.total>m.get(k).total)m.set(k,x)}
-  const a=[...m.values()].sort((p,q)=>q.total-p.total);let rank=0,prev=null;a.forEach((x,i)=>{if(x.total!==prev){rank=i+1;prev=x.total}x.rank=rank});return a}
-let SHOW_ALL=false;
-function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
-let LB_VIEW='players', LB_RAW;
-function deptTable(rows){const m=new Map();for(const x of rows){const d=String(x.dept||'').trim();if(!d)continue;const t=Number(x.total)||0,g=m.get(d)||{dept:d,n:0,sum:0,best:0};g.n++;g.sum+=t;g.best=Math.max(g.best,t);m.set(d,g)}
-  const a=[...m.values()].map(g=>({...g,avg:Math.round(g.sum/g.n)})).sort((p,q)=>q.avg-p.avg||q.n-p.n);let rank=0,prev=null;a.forEach((x,i)=>{if(x.avg!==prev){rank=i+1;prev=x.avg}x.rank=rank});return a}
-async function renderBoards(refetch){
-  if(refetch!==false||LB_RAW===undefined) LB_RAW=await fetchScores();
-  const raw=LB_RAW, note=(LB_VIEW==='depts'?'Departments are ranked by the average of each player’s best score. ':'')+(sbReady()?'':'Leaderboard is running on this device only until it’s connected to the shared scoreboard.');
-  for(const [lid,cid,nid,isEnd] of [['lbStart','lbCount','lbNote',false],['lbEnd','lbCount2','lbNote2',true]]){
-    const ol=$(lid); $(nid).textContent=note;
-    if(raw===null){ol.innerHTML='<li class="emptyrow">Couldn\'t load the leaderboard. Try Refresh.</li>';continue}
-    const rows=bestPerName(raw); $(cid).textContent=rows.length?`${rows.length} ${rows.length===1?'player':'players'}`:'';
-    if(!rows.length){ol.innerHTML='<li class="emptyrow">No scores yet. Be the first!</li>';continue}
-    if(LB_VIEW==='depts'){
-      const d=deptTable(rows), my=(isEnd&&S.mode==='official')?S.dept:null;
-      $(cid).textContent=d.length?`${d.length} ${d.length===1?'department':'departments'}`:'';
-      if(!d.length){ol.innerHTML='<li class="emptyrow">No department scores yet.</li>';continue}
-      const mi=my?d.findIndex(x=>x.dept===my):-1; if(mi>=0) $(cid).textContent=`Your team's ${ord(d[mi].rank)} of ${d.length}`;
-      ol.innerHTML=d.map(x=>`<li class="${x.dept===my?'me':''}"><span class="pos">${x.rank}</span><span class="nm">${esc(x.dept)}<small>${x.n} ${x.n===1?'player':'players'} · top score ${x.best.toLocaleString('en-GB')}</small></span><span class="sc">${x.avg.toLocaleString('en-GB')}</span></li>`).join('');
-      continue;
-    }
-    const meKey=(S.mode==='official'&&S.name)?S.name.trim().toLowerCase():null;
-    let list=rows;
-    if(isEnd&&meKey){const i=rows.findIndex(x=>String(x.name).trim().toLowerCase()===meKey);
-      if(i>=0){const lo=Math.max(0,Math.min(i-4,rows.length-10));list=rows.slice(lo,lo+10);$(cid).textContent=`You're ${ord(rows[i].rank)} of ${rows.length}`}else list=rows.slice(0,10)}
-    else if(!isEnd&&!SHOW_ALL) list=rows.slice(0,20);
-    ol.innerHTML=list.map(x=>`<li class="${isEnd&&meKey&&String(x.name).trim().toLowerCase()===meKey?'me':''}"><span class="pos">${x.rank}</span><span class="nm">${esc(x.name)}${x.dept?`<small>${esc(x.dept)}</small>`:''}</span><span class="sc">${Number(x.total).toLocaleString('en-GB')}</span></li>`).join('');
-  }
-  $('lbAll').textContent=SHOW_ALL?'Show top 20':'Show everyone'; $('lbAll').hidden=LB_VIEW==='depts';
-  for(const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed',String(b.dataset.view===LB_VIEW));
-}
-
-/* ---------- fault guide ---------- */
-const GUIDE=[
-  [{prod:'card',v:0,fault:null,seed:1},'Perfect','Pass it',true],
-  [{prod:'poster',v:0,fault:'misreg',seed:3},'Out of alignment','Colour fringes on every edge'],
-  [{prod:'wrap',v:0,fault:'banding',seed:4},'Banding','Streaky lines across'],
-  [{prod:'lightbox',v:0,fault:'deadled',seed:2},'Dead LEDs','Dark patch on a lightbox'],
-  [{prod:'card',v:2,fault:'noY',seed:5},'Missing ink','Colours gone strange'],
-  [{prod:'tag',v:0,fault:'skew',seed:6},'Printed skew','Not square to the edge'],
-  [{prod:'pudding',v:0,fault:'subtle',seed:7},'Small-print typo','Read every word'],
-  [{prod:'poster',v:1,fault:'nobleed',seed:8},'No bleed','White sliver at an edge']
-];
-$('guide').innerHTML=GUIDE.map(([it,t,s,ok])=>`<figure class="${ok?'ok':''}">${art(it).svg}<figcaption>${esc(t)}<small>${esc(s)}</small></figcaption></figure>`).join('');
-
-/* ---------- wiring ---------- */
-/* ---------- festive hero dressing ---------- */
 function lightsSvg(id){
   const n=Math.max(2,Math.ceil(innerWidth/380)),ts=[.12,.31,.5,.69,.88];let wire='',bulbs='';
   for(let s=0;s<n;s++){const x0=s*300,cx=x0+150,x2=x0+300,y0=3,y1=50;wire+=`M${x0} ${y0}Q${cx} ${y1} ${x2} ${y0}`;
@@ -884,40 +263,10 @@ function lightsSvg(id){
       bulbs+=`<g class="bulb" style="animation-delay:-${(k*.7%2.6).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-3" y="-1" width="6" height="6" rx="1.5" fill="#6a6a6a"/><ellipse cy="12" rx="5" ry="8" fill="${col}" filter="url(#glow${id})"/></g>`})}
   return `<svg class="xmas lights" data-n="${n}" viewBox="0 0 ${n*300} 74" aria-hidden="true"><defs><filter id="glow${id}" x="-150%" y="-100%" width="400%" height="300%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="${wire}" fill="none" stroke="#555" stroke-width="1.6"/>${bulbs}</svg>`;
 }
-function treesSvg(){
-  const f=v=>v.toFixed(1), pine=(x,base,h,fill)=>{let s=`<rect x="${f(x-h*.035)}" y="${f(base-h*.1)}" width="${f(h*.07)}" height="${f(h*.1)}" fill="${fill}"/>`;
-    for(let k=0;k<3;k++){const top=base-h+k*h*.27,th=h*.42,w=h*(.17+.09*k),bot=top+th,c=th*.4,cw=w*.4;
-      s+=`<path d="M${f(x)} ${f(top)}L${f(x-w)} ${f(bot)}H${f(x+w)}Z" fill="${fill}"/>`
-       +`<path d="M${f(x)} ${f(top)}L${f(x-cw)} ${f(top+c)}Q${f(x-cw/2)} ${f(top+c+7)} ${f(x)} ${f(top+c)}Q${f(x+cw/2)} ${f(top+c+7)} ${f(x+cw)} ${f(top+c)}Z" fill="#fff"/>`
-       +`<path d="M${f(x-w+2)} ${f(bot-1)}Q${f(x-w/2)} ${f(bot-6)} ${f(x)} ${f(bot-1)}Q${f(x+w/2)} ${f(bot-6)} ${f(x+w-2)} ${f(bot-1)}" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>`}
-    return s};
-  return `<svg class="xmas trees" viewBox="0 0 340 250" aria-hidden="true">${pine(78,236,136,'#1c1c1c')}${pine(264,238,116,'#1c1c1c')}${pine(172,242,204,'#2b2b2b')}${star(172,34,15,6,'#B03088')}${[[160,108],[186,116],[150,160],[194,168],[172,198],[138,220],[206,224]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#B03088"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.3" fill="#fff" opacity=".8"/>`).join('')}<path d="M0 250C40 249 70 231 120 229S220 222 252 228S318 247 340 250Z" fill="#fff"/></svg>`;
-}
-const DRIFT=`<svg class="xmas drift" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V24Q70 10 150 20T310 16T470 22T630 12T790 20T950 14T1110 22T1200 18V40Z" fill="#fff" opacity=".35"/><path d="M0 40V30Q90 19 190 27T390 25T590 29T790 23T990 29T1200 25V40Z" fill="#fff"/></svg>`;
-document.querySelectorAll('.hero').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',`<div class="xmas snow" aria-hidden="true"><i></i><i></i><i></i></div>${treesSvg()}${DRIFT}${lightsSvg(i)}`));
-{let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{document.querySelectorAll('.hero').forEach((h,i)=>{const l=h.querySelector('.lights');if(l&&+l.dataset.n!==Math.max(2,Math.ceil(innerWidth/380)))l.outerHTML=lightsSvg(i)})},200)})}
 
-$('pname').innerHTML='<option value="">Choose your name…</option>'+STAFF.map(n=>`<option>${esc(n)}</option>`).join('');
-{const n=store.getItem('leach_elfqc_name'); if(n&&STAFF.includes(n)) $('pname').value=n;}
-$('pdept').innerHTML='<option value="">Choose…</option>'+DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
-{const d=store.getItem('leach_elfqc_dept'); if(d&&DEPTS.includes(d)) $('pdept').value=d;}
-$('btnOfficial').onclick=()=>startGame('official');
-$('btnPractice').onclick=()=>startGame('practice');
-$('btnReject').onclick=()=>decide('reject');
-$('btnPass').onclick=()=>decide('pass');
-$('lbRefresh').onclick=renderBoards; $('lbRefresh2').onclick=renderBoards;
-$('lbAll').onclick=()=>{SHOW_ALL=!SHOW_ALL;renderBoards(false)};
-for(const b of document.querySelectorAll('.seg button')) b.onclick=()=>{LB_VIEW=b.dataset.view;renderBoards(false)};
-$('eAgain').onclick=()=>startGame(S.mode);
-$('eHome').onclick=()=>{show('screen-start');renderBoards()};
-document.addEventListener('keydown',e=>{
-  if($('screen-game').hidden||e.target.tagName==='INPUT')return;
-  const k=e.key.toLowerCase();
-  if(k==='arrowleft'||k==='x'){e.preventDefault();decide('reject')}
-  else if(k==='arrowright'||k==='p'){e.preventDefault();decide('pass')}
-});
-renderBoards();
-}
+const DRIFT=`<svg class="xmas drift" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V24Q70 10 150 20T310 16T470 22T630 12T790 20T950 14T1110 22T1200 18V40Z" fill="#fff" opacity=".35"/><path d="M0 40V30Q90 19 190 27T390 25T590 29T790 23T990 29T1200 25V40Z" fill="#fff"/></svg>`;
+document.querySelectorAll('.hero').forEach((h,i)=>h.insertAdjacentHTML('afterbegin',`<div class="xmas snow" aria-hidden="true"><i></i><i></i><i></i></div>${DRIFT}${lightsSvg(i)}`));
+{let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{document.querySelectorAll('.hero').forEach((h,i)=>{const l=h.querySelector('.lights');if(l&&+l.dataset.n!==Math.max(2,Math.ceil(innerWidth/380)))l.outerHTML=lightsSvg(i)})},200)})}
 </script>
 </body>
 </html>
